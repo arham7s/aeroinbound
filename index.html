@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbound Aerospace, explained simply</title>
+<meta name="claude:search" content="A page-by-page explainer of Inbound Aerospace, an Indian startup building a reusable spacecraft that brings cargo back from orbit. Each page covers one topic: company file, the problem, the vehicle and its readiness, how a mission works, low-g re-entry, demand and flight economics, competition, all eight products, revenue plan, traction, team, press coverage, the funding ask, data-room inconsistencies, call questions and source documents. Dark starfield look with an animated mission film and interactive diagrams, like a mission logbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient flight-controller briefing a non-engineer; plain words, one idea per page.
+   IDEA: a mission logbook you flip through, page by page, ending with the call questions.
+   PICTURE: each page shows the mechanism working: the glider, its descent arc, g-force, landing scatter, money.
+   COLOUR and TYPE: deep orbit black in both themes; re-entry plasma orange leads, sky cyan supports, signal green for "good". Space Grotesk + Inter.
+   LAYOUT: fixed pages with a chapter rail and prev/next; text one side, live figure the other; stacks on phones. */
+:root{color-scheme:dark;--bg:#04060b;--p:#0b0f19;--p2:#121827;--line:#232c40;--ink:#eef2f8;--mute:#a3adc2;--h:#ff7a3d;--h2:#ffc26b;--c:#63d2ff;--g:#48e39a;--r:#ff6b7d;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.06;font-weight:700}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px;max-width:64ch}
+.mute{color:var(--mute)}.small{font-size:13.5px;color:var(--mute)}.hc{color:var(--h)}.cc{color:var(--c)}.gc{color:var(--g)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.top{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 max(3vw,14px);z-index:6;background:linear-gradient(#04060bf5,#04060bcc)}
+.brand{font:700 18px 'Space Grotesk';color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--h)}
+.chap{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.tele{font:500 12px var(--mono);color:var(--mute);white-space:nowrap}.tele b{color:var(--g)}
+@media(max-width:620px){.tele{display:none}}
+.rail{position:fixed;top:56px;left:0;right:0;height:50px;z-index:6;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 max(3vw,10px);border-block:1px solid var(--line);background:#060912e6;backdrop-filter:blur(10px)}
+.rail::-webkit-scrollbar{display:none}
+.rb{flex:none;background:none;border:0;color:var(--mute);font:500 14px Inter;padding:0 12px;cursor:pointer;position:relative;white-space:nowrap}
+.rb:hover,.rb.cur{color:var(--ink)}
+.rb.cur::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--h);box-shadow:0 0 12px var(--h)}
+.rb:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.prog{position:fixed;top:105px;left:0;height:2px;background:linear-gradient(90deg,var(--c),var(--h));z-index:7;transition:width .5s}
+#deck{position:fixed;top:106px;bottom:68px;left:0;right:0;z-index:2}
+.pg{position:absolute;inset:0;overflow-y:auto;padding:clamp(14px,2.6vw,36px) max(5vw,16px) 36px;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.wrap{max-width:1180px;margin:0 auto;min-height:100%;display:grid;align-content:center;gap:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two .vis{order:-1}}
+.kick{font:600 13px Inter;color:var(--c);margin:0 0 6px}
+.lead{font-size:18px;color:#d8deea}
+.box{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.stat b{display:block;font:700 clamp(26px,3.2vw,38px)/1.05 'Space Grotesk'}
+.stat span{color:var(--mute);font-size:14px;display:block;line-height:1.35;margin-top:4px}
+.say{border-left:3px solid var(--h);padding:10px 14px;background:#ff7a3d10;border-radius:0 12px 12px 0;margin:12px 0;max-width:64ch}
+.fig svg{width:100%;height:auto;display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--p);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.tab.cur{background:var(--ink);color:var(--bg)}
+ul.t{margin:0;padding-left:20px}ul.t li{margin-bottom:7px}
+.nav{position:fixed;bottom:0;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:6;background:linear-gradient(#04060b00,#04060bf2 40%)}
+.nb{min-height:44px;min-width:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.nb.go{background:var(--h);color:#1a0800;border:0;font-weight:600}
+.nb:disabled{opacity:.35;cursor:default}
+#cnt{font-family:var(--mono);min-width:64px;text-align:center;color:var(--mute);font-size:14px}
+/* FIT-TO-SCREEN (laptops, short windows): slimmer bars */
+@media(max-height:860px){.top{height:44px}.brand{font-size:16px}.chap{font-size:13px}.rail{top:44px;height:40px}.rb{font-size:13.5px;padding:0 10px}.prog{top:83px}#deck{top:84px;bottom:54px}.nav{height:54px}.nb{min-height:40px}.pg{padding-top:12px;padding-bottom:14px}}
+.wrap{transform-origin:top center}
+@media(max-height:860px) and (min-width:860px){
+ h2{font-size:clamp(24px,2.6vw,34px)}h3{font-size:17px}.lead{font-size:16px}p{margin-bottom:8px}
+ .wrap{gap:14px}.box{padding:12px 14px}.grid{gap:10px}.stat b{font-size:28px}
+ .cover h1{font-size:clamp(44px,12vh,84px)}.tag{font-size:18px;margin:8px 0 10px}
+ .ana,.say{padding:10px 14px;font-size:15px}.cell svg{height:88px}
+ .uses div,.lk,.cust div,.sb,.cc{padding:10px 12px}
+ .fbox{max-width:calc((100vh - 190px)*1.78);margin:0 auto;width:100%}
+ .cover .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#cover"><b>Inbound</b> Aerospace</a>
+  <span class="chap" id="chap"></span>
+  <span class="tele">SEED CALL PREP · <b>$10M ask</b> · Chennai</span>
+</header>
+<nav class="rail" id="rail" aria-label="Pages"></nav>
+<div class="prog" id="prog"></div>
+<main id="deck">
+
+<!-- 1 COVER -->
+<style>
+.cover h1{font-size:clamp(46px,8.5vw,104px);line-height:.95;letter-spacing:-.01em}
+.cover h1 b{color:var(--h);text-shadow:0 0 40px #ff7a3d88}
+.tag{font:500 clamp(18px,2.3vw,24px)/1.35 'Space Grotesk';color:var(--c);margin:12px 0 16px;max-width:30ch}
+.trail{stroke-dasharray:4 9;animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-26}}
+.glow{animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{opacity:.45}}
+</style>
+<section class="pg" data-id="cover" data-t="Cover"><div class="wrap two cover">
+  <div>
+    <p class="kick">Call prep · seed deck dated 26 Nov</p>
+    <h1><b>Inbound</b><br>Aerospace</h1>
+    <p class="tag">A reusable spacecraft that brings things back from space, gently, and lands within about 100 metres.</p>
+    <p class="lead">Everybody is getting good at sending things <i>up</i>. Almost nobody can bring things <i>down</i>. Inbound wants to be the delivery van for the trip home.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="stat"><b class="hc num">$10M</b><span>seed being raised now</span></div>
+      <div class="stat"><b class="cc num">100 kg</b><span>cargo per trip, first vehicle</span></div>
+      <div class="stat"><b class="gc num">2028</b><span>first trip to orbit (MVP-1, H2)</span></div>
+    </div>
+  </div>
+  <div class="vis fig box" style="padding:0;overflow:hidden">
+    <svg viewBox="0 0 560 440" role="img" aria-label="Earth from orbit with the Inbound glider descending along a glowing path toward a landing point">
+      <defs>
+        <radialGradient id="earth" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#2f7fbf"/><stop offset=".6" stop-color="#123a63"/><stop offset="1" stop-color="#071729"/></radialGradient>
+        <radialGradient id="atm" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#63d2ff00"/><stop offset=".93" stop-color="#63d2ff55"/><stop offset="1" stop-color="#63d2ff00"/></radialGradient>
+        <linearGradient id="plas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a3d00"/><stop offset=".7" stop-color="#ff7a3d"/><stop offset="1" stop-color="#fff2c9"/></linearGradient>
+        <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".6" stop-color="#b9c4d4"/><stop offset="1" stop-color="#5a6678"/></linearGradient>
+        <symbol id="glider" viewBox="-60 -24 120 48"><path d="M-54 6 C-40 -14 10 -18 52 -2 C56 0 56 4 52 6 C10 16 -40 18 -54 6Z" fill="url(#hull)"/><path d="M-54 6 C-40 16 10 16 52 6 C30 14 -20 18 -54 6Z" fill="#1d2330"/><path d="M-46 -4 L-58 -20 L-40 -8Z" fill="#c9d3e0"/><circle cx="20" cy="-2" r="3" fill="#63d2ff"/></symbol>
+      </defs>
+      <rect width="560" height="440" fill="#050811"/>
+      <circle cx="280" cy="760" r="520" fill="url(#atm)"/>
+      <circle cx="280" cy="760" r="470" fill="url(#earth)"/>
+      <path d="M90 330 C150 300 230 310 300 296 C360 284 420 300 480 288" stroke="#2a9b6b" stroke-width="22" fill="none" opacity=".35" stroke-linecap="round"/>
+      <path d="M40 90 C150 70 260 110 340 170 C400 215 430 260 440 300" stroke="#ff7a3d" stroke-width="2.5" fill="none" class="trail" opacity=".8"/>
+      <path d="M40 90 C150 70 260 110 340 170" stroke="url(#plas)" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round" class="glow"/>
+      <use href="#glider" x="300" y="128" width="96" height="40" transform="rotate(34 348 148)"/>
+      <circle cx="440" cy="300" r="10" fill="none" stroke="#48e39a" stroke-width="2"/><circle cx="440" cy="300" r="3" fill="#48e39a"/>
+      <text x="456" y="296" fill="#48e39a" font-family="Inter" font-size="13" font-weight="600">lands here,</text>
+      <text x="456" y="312" fill="#48e39a" font-family="Inter" font-size="13" font-weight="600">±100 m</text>
+      <text x="24" y="76" fill="#a3adc2" font-family="Inter" font-size="13">from orbit, ~400 km up</text>
+    </svg>
+  </div>
+</div></section>
+
+<!-- 1b FILM (NEW) -->
+<style>
+.film{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#050811}
+.film svg{display:block;width:100%;height:auto}
+.hud{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud div{background:#04060bcc;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:500 12px var(--mono);color:var(--mute)}
+.hud b{display:block;color:var(--ink);font-size:15px}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(#04060b00,#04060bee 45%);font-size:clamp(14px,1.8vw,17px)}
+.cap b{color:var(--h2);font-family:'Space Grotesk'}
+@media(max-width:560px){.hud div{font-size:11px;padding:3px 7px}.hud b{font-size:13px}}
+.fctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.fctl input{flex:1;min-width:160px;accent-color:var(--h);min-height:30px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--p);color:var(--mute);font:500 13.5px Inter;cursor:pointer}
+.chips button.cur{color:var(--ink);border-color:var(--h);background:#ff7a3d18}
+</style>
+<section class="pg" data-id="film" data-t="Watch the mission"><div class="wrap">
+  <div><p class="kick">Watch first · 29 seconds</p><h2>One full Inbound mission, from launch pad to landing and back to the hangar.</h2></div>
+  <div class="fbox">
+    <div class="film">
+      <svg id="fsvg" viewBox="0 0 800 450" role="img" aria-label="Animated film of an Inbound mission: launch, orbit, experiment, de-orbit, re-entry, parachute, landing, reuse"></svg>
+      <div class="hud"><div>ALTITUDE<b id="hA">0 km</b></div><div>SPEED<b id="hS">0 km/h</b></div><div>G-LOAD<b id="hG">1.0 g</b></div></div>
+      <div class="cap" id="fcap" aria-live="polite"></div>
+    </div>
+    <div class="fctl">
+      <button class="nb go" id="fplay">❚❚ Pause</button>
+      <input type="range" id="fseek" min="0" max="1000" value="0" aria-label="Scrub through the film">
+      <span class="num small" id="ftime">0:00</span>
+    </div>
+    <div class="chips" id="fchips"></div>
+  </div>
+</div></section>
+
+<!-- 2 ONE LINE -->
+<style>
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}}
+.frame{margin:0;background:var(--p);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.frame figcaption{padding:12px 16px 16px}
+.when{display:inline-block;font-size:13px;font-weight:700;color:#1a0800;background:var(--h);padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.frame:nth-child(2) .when{background:var(--c)}.frame:nth-child(3) .when{background:var(--g)}
+.frame p{font-size:15px;margin:4px 0 0;color:#d3dae6}
+.ana{background:var(--p2);border-left:4px solid var(--c);border-radius:0 12px 12px 0;padding:14px 18px;font-size:16px}
+</style>
+<section class="pg" data-id="story" data-t="In one line"><div class="wrap">
+  <div><p class="kick">The whole company in one line</p>
+  <h2>They put your cargo on a rocket, keep it in orbit as long as you need, then fly it home and land it near you.</h2></div>
+  <div class="story">
+    <figure class="frame"><svg viewBox="0 0 300 150" aria-label="Rocket carrying the spacecraft up"><rect width="300" height="150" fill="#0a0f1b"/><rect y="128" width="300" height="22" fill="#111827"/><g transform="translate(150 70)"><rect x="-10" y="-50" width="20" height="80" rx="4" fill="#dfe6ef"/><path d="M-10 -50 L0 -68 L10 -50Z" fill="#ff7a3d"/><path d="M-6 30 C-10 50 10 50 6 30Z" fill="#ffc26b" class="glow"/></g><text x="12" y="22" fill="#a3adc2" font-size="12" font-family="Inter">someone else's rocket</text></svg>
+      <figcaption><b class="when">1 · Go up</b><h3>Ride along</h3><p>Inbound doesn't build rockets. Their spacecraft rides on any launcher (like ISRO's PSLV or SpaceX rideshares) as a passenger.</p></figcaption></figure>
+    <figure class="frame"><svg viewBox="0 0 300 150" aria-label="Spacecraft in orbit with solar panels open"><rect width="300" height="150" fill="#0a0f1b"/><path d="M0 150 C80 110 220 110 300 150Z" fill="#123a63"/><use href="#glider" x="110" y="40" width="80" height="34"/><rect x="66" y="50" width="44" height="12" rx="2" fill="#2b4f8f"/><rect x="190" y="50" width="44" height="12" rx="2" fill="#2b4f8f"/><text x="12" y="22" fill="#a3adc2" font-size="12" font-family="Inter">experiment running</text></svg>
+      <figcaption><b class="when">2 · Stay</b><h3>Do the work in orbit</h3><p>Panels roll out for power. The cargo (drug crystals, new materials, test parts) sits in zero gravity for days or weeks.</p></figcaption></figure>
+    <figure class="frame"><svg viewBox="0 0 300 150" aria-label="Spacecraft gliding down to a landing target"><rect width="300" height="150" fill="#0a0f1b"/><rect y="128" width="300" height="22" fill="#14251c"/><path d="M20 20 C120 30 200 70 240 124" stroke="#ff7a3d" stroke-width="2" stroke-dasharray="4 6" fill="none"/><path d="M220 86 C232 70 256 70 266 86Z" fill="#63d2ff" opacity=".8"/><path d="M226 86 L240 104 M260 86 L246 104" stroke="#63d2ff"/><use href="#glider" x="222" y="100" width="40" height="18"/><circle cx="244" cy="130" r="6" fill="none" stroke="#48e39a" stroke-width="2"/></svg>
+      <figcaption><b class="when">3 · Come home</b><h3>Glide, then parachute</h3><p>Instead of falling like a stone, its shape lets it glide. A steerable parachute brings it down on land within about 100 m. Then it flies again, 8–10 times.</p></figcaption></figure>
+  </div>
+  <div class="ana"><b>An everyday comparison:</b> courier companies take parcels <i>to</i> a remote island daily, but only two old boats ever come <i>back</i>, a few times a year, and the island's only dock closes in 2030. Inbound is building a reusable return boat that docks near your warehouse.</div>
+</div></section>
+
+<!-- 2b COMPANY FILE (NEW, from data room: Overview, certificates, monthly updates) -->
+<style>
+.reg{display:grid;gap:8px}
+.reg div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.reg b{font-family:'Space Grotesk'}
+.reg span{overflow-wrap:anywhere}
+.jr{display:grid;gap:6px}
+.jr div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;font-size:14px;border-left:2px solid var(--line);padding:2px 0 2px 12px}
+.jr div b{font-family:var(--mono);font-size:12.5px;color:var(--c)}
+ol.obj{margin:0;padding-left:20px;font-size:14.5px}ol.obj li{margin-bottom:6px}
+</style>
+<section class="pg" data-id="company" data-t="Company file"><div class="wrap">
+  <div><p class="kick">Company file · from the data room</p>
+  <h2>An orbital logistics company: cargo up to orbit, and back down to Earth.</h2>
+  <p class="lead" style="margin-top:8px">Inbound builds reusable re-entry vehicles for microgravity research, in-space manufacturing and cargo delivery to and from space. Their own words for it: <b class="hc">"From space, for Earth."</b></p></div>
+  <div class="two" style="align-items:start">
+    <div style="display:grid;gap:12px">
+      <div class="box"><h3>Vision</h3><p style="font-size:15px;margin:4px 0 10px">Make returning from orbit more frequent, reliable and affordable.</p>
+        <h3>Mission</h3><p style="font-size:15px;margin:4px 0 0">Build reusable, autonomous re-entry spacecraft that carry payloads to Low Earth Orbit and space stations, and bring them back to Earth.</p></div>
+      <div class="box"><h3 style="margin-bottom:8px">Five objectives</h3><ol class="obj">
+        <li><b>Make return routine.</b> Spacecraft that re-enter, land and fly again.</li>
+        <li><b>Keep it affordable.</b> Cut the cost of each return so frequent flights make sense.</li>
+        <li><b>Own the critical tech.</b> Build descent, heat shield, solar array, thrusters, navigation and release mechanisms in-house.</li>
+        <li><b>Sell the subsystems.</b> Each one becomes a product, so each programme earns before the spacecraft does.</li>
+        <li><b>One tech base</b> serving civil, commercial and defence users.</li></ol></div>
+      <div class="ana"><b>The shift (Oct 2026 update):</b> two years ago the pitch was microgravity experiments and tech demos. Now it is wider: in-space manufacturing plus a <b>"downmass"</b> pipeline, meaning any cargo that comes back from orbit. Same vehicle, bigger job.</div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="box"><h3 style="margin-bottom:8px">Registration</h3><div class="reg">
+        <div><b>Legal name</b><span>Inbound Aerospace Private Limited</span></div>
+        <div><b>Incorporated</b><span>6 Jan 2025 · CIN U30300TN2025PTC175928</span></div>
+        <div><b>DPIIT startup</b><span>DIPP192159 · issued 13 Feb 2025, valid to 5 Jan 2035 · Aeronautics, Aerospace &amp; Defence / Space Technology</span></div>
+        <div><b>MSME (Udyam)</b><span>UDYAM-TN-02-0362658 · Micro · manufacturing · NIC 30304 (spacecraft and launch vehicles) · 3 Feb 2025</span></div>
+        <div><b>GST</b><span>33AAHCI9763J1Z3 · regular, from 12 Jun 2025</span></div>
+        <div><b>Registered at</b><span>1FA, 1st floor, IITM Research Park, Kanagam Road, Taramani, Chennai 600113</span></div>
+      </div><p class="small" style="margin-top:6px">PAN, TAN and personal phone numbers on the certificates are left off this page on purpose.</p></div>
+      <div class="box"><h3 style="margin-bottom:8px">Journey so far</h3><div class="jr">
+        <div><b>Jul 2024</b><span>First newsletter. Incubation at IIT Madras, top 24 of 150 in the AWS / T-Hub accelerator, IITMIC–Boeing Startup Day.</span></div>
+        <div><b>Jan 2025</b><span>Company incorporated. DPIIT and Udyam follow in Feb.</span></div>
+        <div><b>Feb 2025</b><span>Incubated at IIT Madras Research Park (until Aug 2026).</span></div>
+        <div><b>Jul 2025</b><span>$1M pre-seed led by Speciale Invest.</span></div>
+        <div><b>2025</b><span>Finalist at the S-Booster final in Tokyo.</span></div>
+        <div><b>Sep 2026</b><span>Own facility in Chennai (7,500 sq ft). 1 km PADS drop test.</span></div>
+        <div><b>Oct 2026</b><span>Provisional winner, Indian Army iDEX OC-17.</span></div>
+        <div><b>Nov 2026</b><span>Raising a $10M seed.</span></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 WHY BRING THINGS BACK -->
+<style>
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:8px}
+.cell svg{height:120px}
+.cell b{display:block;font-size:14px;margin-top:4px}.cell span{font-size:13px;color:var(--mute)}
+.uses{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.uses div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.uses b{color:var(--h2);display:block;font-family:'Space Grotesk';font-size:16px}
+</style>
+<section class="pg" data-id="why" data-t="Why bring things back"><div class="wrap">
+  <div class="two">
+    <div>
+      <p class="kick">Why would anyone bring things back from space?</p>
+      <h2>In space, nothing sinks or swirls. That makes it a better factory for some medicines.</h2>
+      <p class="lead">On Earth, gravity pulls heavy things down and makes liquids swirl. That spoils very delicate products. In space that pull is almost zero, so they come out cleaner.</p>
+      <div class="tabs" role="group" aria-label="Gravity"><button class="tab cur" id="gE">On Earth</button><button class="tab" id="gO">In space</button></div>
+    </div>
+    <div class="vis">
+      <div class="lab">
+        <div class="cell"><svg id="l1" viewBox="0 0 100 120"></svg><b>Things sink</b><span id="t1"></span></div>
+        <div class="cell"><svg id="l2" viewBox="0 0 100 120"></svg><b>Bubbles float up</b><span id="t2"></span></div>
+        <div class="cell"><svg id="l3" viewBox="0 0 100 120"></svg><b>Heat makes liquid swirl</b><span id="t3"></span></div>
+      </div>
+      <p class="small" style="margin-top:8px">Press "In space" to switch gravity off and see the difference.</p>
+    </div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div class="box"><h3>What does "growing crystals" mean?</h3>
+      <p style="font-size:15px;margin-top:6px">Many modern medicines are made of proteins. To study a medicine or make it in a better form, scientists turn it into tiny solid crystals, a bit like salt or sugar grains.</p>
+      <p style="font-size:15px">On Earth, gravity makes these crystals grow <b>uneven, clumped and full of flaws</b>. In space they grow <b class="gc">neat, same-sized and clean</b>.</p>
+      <p style="font-size:15px;margin:0">Real example: the drug company Merck grew crystals of its cancer medicine Keytruda on the space station. They came out more uniform than on Earth, which helped its research into an easier-to-give version.</p></div>
+    <div class="box"><h3>Try it at home</h3>
+      <p style="font-size:15px;margin-top:6px">Stir sand into a glass of water and leave it. The sand settles at the bottom. In space it would stay evenly spread through the water.</p>
+      <p style="font-size:15px;margin:0"><b class="hc">The catch:</b> a medicine made in space is useless until it's back on Earth. Almost everything sent to space stays there. These products are the few things that <b>must come back</b>. That's the job Inbound wants to do.</p></div>
+  </div>
+  <div class="uses">
+    <div><b>Medicine research</b>Grow better medicine crystals in space, bring them back and study them.</div>
+    <div><b>Making materials</b>Special glass fibre for internet cables and computer-chip materials come out purer.</div>
+    <div><b>Growing body tissue</b>Cells can be 3D-printed into tissue without it collapsing under its own weight.</div>
+    <div><b>Testing parts</b>Send a new part to space, bring it back, check how it held up, send it again.</div>
+  </div>
+</div></section>
+
+<!-- 4 PROBLEM (rewritten in easy words) -->
+<style>
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+@media(max-width:860px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.chain{grid-template-columns:minmax(0,1fr)}}
+.lk{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.lk .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#04060b;font:700 15px 'Space Grotesk';margin-bottom:8px}
+.lk h3{font-size:17px;margin-bottom:4px}
+.lk p{font-size:14.5px;margin:0;color:#d3dae6}
+.end{border:1px solid #ff6b7d99;background:#ff6b7d14;border-radius:14px;padding:14px 18px;font-size:16px}
+.end b.big{font:700 26px 'Space Grotesk';color:var(--r);margin-right:8px}
+</style>
+<section class="pg" data-id="problem" data-t="The problem"><div class="wrap">
+  <div><p class="kick">The problem, in easy words</p>
+    <h2>Sending things to space is now easy. Getting them back is very hard.</h2>
+    <p class="lead" style="margin-top:10px">Say a medicine company grows better crystals in space. Here's what it must go through today to get them back to its lab:</p></div>
+  <div class="chain">
+    <div class="lk"><span class="n">1</span><h3>Go to the space station first</h3><p>Today the main way back to Earth starts from the ISS, the one big international space station. So the sample must be sent there first.</p></div>
+    <div class="lk"><span class="n">2</span><h3>Wait in a long line</h3><p>Only <b>2</b> vehicles bring things home: SpaceX's Dragon and Russia's Soyuz. Together they make just <b>5–6 return trips a year</b>, so you may wait months.</p></div>
+    <div class="lk"><span class="n">3</span><h3>A rough ride down</h3><p>These capsules drop like a stone and brake hard, squeezing cargo with <b>4–5 times its weight</b>. Delicate crystals, cells and instruments can get damaged.</p></div>
+    <div class="lk"><span class="n">4</span><h3>Land far from the lab</h3><p>They come down in the sea or somewhere in a big area. Ships or teams must fetch them, so it takes time to get the sample back to the lab.</p></div>
+  </div>
+  <div class="end"><b class="big">2030</b>The space station shuts down. After that, even this one route home goes away, just as more people want to bring things back: a record <b>114</b> experiments went to the station's lab in 2025.</div>
+  <div class="two" style="align-items:start">
+    <div class="ana"><b>Think of it like this:</b> a city has hundreds of flights going out every day, but only two buses coming back, a few times a year, all from one bus stand. And that bus stand closes in 2030.</div>
+    <div class="box"><h3>What Inbound offers instead</h3><ul class="t" style="margin-top:8px">
+      <li><b class="gc">No space station needed:</b> its craft is its own small lab in space.</li>
+      <li><b class="gc">A gentle ride:</b> about 2 times body weight, like a roller coaster.</li>
+      <li><b class="gc">Lands close to you:</b> on land, within about 100 m of the target.</li>
+      <li><b class="gc">Cheaper trips:</b> the same craft flies 8–10 times.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 5 VEHICLE -->
+<style>
+.hot{cursor:pointer}
+.hot circle.ring{fill:#04060b;stroke:var(--h);stroke-width:2;transition:r .2s}
+.hot.cur circle.ring{fill:var(--h)}
+.hot text{fill:#fff;font:700 13px 'Space Grotesk';pointer-events:none}
+.part{min-height:150px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.specs div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.specs b{font:700 24px 'Space Grotesk';display:block}.specs span{font-size:13px;color:var(--mute)}
+.pbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pbtn button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--p);color:var(--mute);font:500 14px Inter;cursor:pointer}
+.pbtn button.cur{color:var(--ink);border-color:var(--h)}
+</style>
+<section class="pg" data-id="vehicle" data-t="The vehicle"><div class="wrap">
+  <div class="two">
+    <div>
+      <p class="kick">The product</p>
+      <h2>A small spaceplane-like body designed to glide home, not fall.</h2>
+      <p class="lead">A "lifting body" is a wingless shape whose belly itself makes lift, like a flattened bullet. ISRO tested the same idea with its RLV "Pushpak" landing trials.</p>
+      <div class="box part" id="partBox" aria-live="polite"></div>
+      <div class="pbtn" id="pbtn" role="group" aria-label="Parts"></div>
+    </div>
+    <div class="vis fig box" style="padding:8px">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Side and top view of the Inbound lifting body with numbered parts">
+        <defs><linearGradient id="tps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#0d1017"/></linearGradient></defs>
+        <ellipse cx="280" cy="298" rx="210" ry="12" fill="#000" opacity=".5"/>
+        <rect x="40" y="118" width="120" height="34" rx="3" fill="#2b4f8f" stroke="#63d2ff55"/><path d="M40 135 H160 M70 118 V152 M100 118 V152 M130 118 V152" stroke="#63d2ff44"/>
+        <rect x="400" y="118" width="120" height="34" rx="3" fill="#2b4f8f" stroke="#63d2ff55"/><path d="M400 135 H520 M430 118 V152 M460 118 V152 M490 118 V152" stroke="#63d2ff44"/>
+        <path d="M110 170 C150 92 330 70 470 140 C486 148 486 164 470 170 C330 214 150 216 110 170Z" fill="url(#hull)"/>
+        <path d="M110 170 C150 214 330 214 470 170 C440 196 300 236 150 206 C126 200 112 186 110 170Z" fill="url(#tps)"/>
+        <path d="M120 150 L86 104 L132 140Z" fill="#c9d3e0"/><path d="M118 176 L80 188 L118 186Z" fill="#9aa6b8"/>
+        <rect x="104" y="156" width="10" height="14" rx="2" fill="#5a6678"/>
+        <circle cx="300" cy="130" r="22" fill="#0b2338" stroke="#63d2ff" stroke-dasharray="3 3"/><text x="300" y="134" text-anchor="middle" fill="#63d2ff" font-family="Inter" font-size="11">cargo</text>
+        <path d="M470 156 L500 150 M470 162 L502 166" stroke="#ffc26b" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <g id="hs"></g>
+        <text x="40" y="108" fill="#a3adc2" font-family="Inter" font-size="12">rollable solar panels (open in orbit)</text>
+        <text x="300" y="250" text-anchor="middle" fill="#a3adc2" font-family="Inter" font-size="12">black belly = heat shield</text>
+      </svg>
+    </div>
+  </div>
+  <div class="specs">
+    <div><b class="hc">100 kg</b><span>payload, first free-flyer</span></div>
+    <div><b class="cc">2g</b><span>peak load on return (target)</span></div>
+    <div><b class="gc">~100 m</b><span>landing accuracy, on land</span></div>
+    <div><b>8–10</b><span>flights per vehicle (target)</span></div>
+  </div>
+</div></section>
+
+<!-- 5b VEHICLE STATUS (NEW, from Spacecraft.docx + GTM) -->
+<style>
+.photo{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0f19}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{font-size:12.5px;color:var(--mute);padding:6px 10px}
+.ttab{width:100%;border-collapse:collapse;font-size:14px}
+.ttab th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ttab td{padding:8px;border-bottom:1px solid #1a2233;vertical-align:top}
+.ttab td.n{font-family:var(--mono);white-space:nowrap}
+.mini{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}.mini i{width:6px;height:10px;border-radius:1px;background:#232c40}.mini i.on{background:var(--g)}
+</style>
+<section class="pg" data-id="vstatus" data-t="Vehicle status"><div class="wrap">
+  <div><p class="kick">Where the spacecraft actually is today</p><h2>The whole vehicle is still early (TRL 3.5). Its landing system is the most mature piece.</h2></div>
+  <div class="two" style="align-items:start">
+    <div style="display:grid;gap:12px">
+      <figure class="photo"><img src="assets/spacecraft-render.jpg" alt="3D render of the Inbound lifting-body spacecraft: white hull, black nose and two black tail fins" loading="lazy"><figcaption>Design render of the lifting body, from the data room.</figcaption></figure>
+      <div class="box"><h3>What the data room says it is</h3><ul class="t" style="margin-top:8px;font-size:14.5px">
+        <li>Reusable, autonomous, <b>unmanned</b> lifting body to Low Earth Orbit (~400 km).</li>
+        <li><b>100 kg</b> of payload a flight, <b>8–10</b> flights per vehicle.</li>
+        <li>Lands on land under a guided parafoil.</li>
+        <li>Designed to <b>dock with future space stations</b> (from 2030).</li></ul></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="box"><h3 style="margin-bottom:6px">Readiness by subsystem</h3>
+        <table class="ttab"><thead><tr><th>Part</th><th>TRL now</th><th>Next milestone</th></tr></thead><tbody id="vtrl"></tbody></table>
+        <p class="small" style="margin-top:8px">Spacecraft doc says system TRL 3.5 and thrusters TRL 4; the GTM plan says TRL 4 and TRL 5. Heat shield testing is running at NITK Surathkal.</p></div>
+      <div class="box"><h3 style="margin-bottom:8px">Spacecraft milestones</h3><div class="jr">
+        <div><b>Done</b><span>MoUs with partners in Japan, Switzerland and Australia to fly their payloads on the first 2028 flight.</span></div>
+        <div><b>Jan 2027</b><span>Preliminary design review (PDR).</span></div>
+        <div><b>Q2 2027</b><span>30 km drop test.</span></div>
+        <div><b>May 2027</b><span>Critical design review (CDR). GTM puts it in Q3–Q4 2027.</span></div>
+        <div><b>Q4 2027</b><span>Launch contract for the 2028 mission (GTM).</span></div>
+        <div><b>H2 2028</b><span>Demonstrator mission MVP-1: launch, re-entry, landing. GTM says Q4 2028.</span></div>
+        <div><b>2029</b><span>First commercial flight, 100 kg.</span></div>
+        <div><b>2030+</b><span>Defence uses, docking and berthing with stations. 2035 aim: human spaceflight and space tourism.</span></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 MISSION -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--ink);font:13.5px Inter;min-height:44px}
+.st b{display:block;font:600 15px 'Space Grotesk'}
+.st.cur{border-color:var(--h);background:#ff7a3d14}
+</style>
+<section class="pg" data-id="mission" data-t="A mission"><div class="wrap">
+  <div class="two">
+    <div><p class="kick">How a mission works</p>
+      <h2>Launch. Stay as long as needed. Glide home. Land.</h2>
+      <div class="box" id="msay" aria-live="polite" style="min-height:120px"></div>
+      <p class="small" style="margin-top:8px">Click a stage, or press Play.</p>
+      <button class="nb go" id="mplay" style="margin-top:4px">Play mission ▸</button>
+    </div>
+    <div class="vis fig box" style="padding:0;overflow:hidden"><svg id="msvg" viewBox="0 0 560 360" role="img" aria-label="Mission path from launch to orbit to re-entry and landing"></svg></div>
+  </div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<!-- 7 G-FORCE -->
+<style>
+.gb{display:grid;gap:10px;margin-top:8px}
+.gr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px}
+.gr .tr{height:24px;background:#131a2a;border-radius:6px;overflow:hidden;position:relative}
+.gr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.gr .v{text-align:right}
+.gr.me{font-weight:700}.gr.me span:first-child{color:var(--h)}
+.land svg{max-height:270px}
+</style>
+<section class="pg" data-id="gforce" data-t="Capsule vs glider"><div class="wrap">
+  <div><p class="kick">The return gap</p><h2>A capsule falls and slams on the brakes. A glider eases down. That's the whole edge.</h2></div>
+  <div class="two" style="align-items:start">
+    <div class="box">
+      <h3>Peak squeeze on the way down</h3>
+      <p class="small">"g" = multiples of your weight. 1g is sitting in a chair.</p>
+      <div class="gb" id="gbars"></div>
+      <p class="small" style="margin-top:12px">Capsule figures are typical ranges; Inbound's 2g is a design target, not yet flown. The Space Shuttle was also a glider, which is why it was gentle.</p>
+    </div>
+    <div class="box land">
+      <h3>Where does it land?</h3>
+      <div class="tabs" style="margin:8px 0" role="group" aria-label="Vehicle"><button class="tab" id="lC">Capsule</button><button class="tab cur" id="lI">Inbound</button></div>
+      <svg id="lsvg" viewBox="0 0 400 260" role="img" aria-label="Landing scatter comparison"></svg>
+      <p id="ltxt" style="font-size:15px;margin:6px 0 0"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 WHY NOW -->
+<style>
+.tl{position:relative;display:grid;gap:12px}
+.yr{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:640px){.yr{grid-template-columns:3.6em minmax(0,1fr)}.yr .in{grid-column:2}}
+.yr>b{font:700 22px 'Space Grotesk'}
+.ev{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.ev.in{border-color:#ff7a3d88;background:#ff7a3d12}
+.ev.x{border-color:#ff6b7d88;background:#ff6b7d12}
+.ev small{display:block;color:var(--mute);font-size:13px}
+.thd{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:640px){.thd{display:none}}
+</style>
+<section class="pg" data-id="whynow" data-t="Why now"><div class="wrap">
+  <div><p class="kick">Why now</p><h2>The ISS retires in 2030. Its replacements are late and unproven. Inbound wants to be flying before the gap opens.</h2></div>
+  <div class="thd"><span></span><span>The world's space stations</span><span>Inbound's plan</span></div>
+  <div class="tl">
+    <div class="yr"><b>2027</b><div class="ev">Haven-1 (Vast) <small>private station, no earlier than 2027</small></div><div class="ev in">PDR (Jan) · iDEX contract and first paid PADS order (Q1) · Cargo Chutes first revenue (Q1) · 8 km drop (Jan), 30 km drop (Q2) · DSPS sales (Q2) · CDR · launch contract (Q4) <small>revenue target $2M</small></div></div>
+    <div class="yr"><b>2028</b><div class="ev">Axiom first module · Bharatiya Antariksh Station first module <small>both scheduled 2028</small></div><div class="ev in">MVP-1 demonstrator: launch, re-entry, landing <small>H2 2028 (deck) / Q4 2028 (GTM) · HDRM and INS first revenue Q1 · $6.5M</small></div></div>
+    <div class="yr"><b>2029</b><div class="ev mute">—</div><div class="ev in">First commercial return flight, 100 kg, $12M <small>~1,000 PADS units · solar array and INS sales start · $23M</small></div></div>
+    <div class="yr"><b>2030</b><div class="ev x">ISS retires <small>already pushed from 2020, then 2024</small></div><div class="ev in">2 flights · defence uses · docking and berthing work starts <small>PADS exports to allied forces · $48M</small></div></div>
+    <div class="yr"><b>2031</b><div class="ev mute">—</div><div class="ev in">4 flights · ~3,000 PADS units · all four subsystems selling <small>$85M</small></div></div>
+    <div class="yr"><b>2035</b><div class="ev">Bharatiya Antariksh Station operational</div><div class="ev in">Long-run aim: one return every month · human spaceflight and space tourism</div></div>
+  </div>
+  <p class="say">The first-flight date keeps moving: <b>Q1 2028</b> in mid-2025 press, <b>H1 2028</b> in Businessline (Sep 2026), <b>H2 2028</b> in the deck, <b>Q4 2028</b> in the GTM plan. Worth asking what moved.</p>
+</div></section>
+
+<!-- 9 MARKET -->
+<style>
+.cust{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.cust div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.cust i{font-style:normal;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#48e39a22;color:var(--g)}
+.cust i.l{background:#a3adc222;color:var(--mute)}
+.cust b{display:block;font-family:'Space Grotesk';font-size:17px;margin:6px 0 2px}
+.chg{display:grid;gap:8px}
+.chg div{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chg b{font-family:'Space Grotesk'}
+.chg span:nth-child(2){color:var(--mute)}.chg span:nth-child(3){color:#cdf5df}
+@media(max-width:600px){.chg div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pg" data-id="market" data-t="Customers & market"><div class="wrap">
+  <div><p class="kick">Who pays</p><h2>Researchers and pharma now, defence alongside, station operators later.</h2></div>
+  <div class="cust">
+    <div><i>Now</i><b>Researchers & institutions</b>Long stays in zero gravity, experiment returned.</div>
+    <div><i>Now</i><b>Pharma & materials</b>Test in microgravity, then make products up there.</div>
+    <div><i>Now</i><b>Defence</b>Fast cargo delivery, reconnaissance, re-entry testing. US defence spends $100M+ a year on return-to-Earth.</div>
+    <div><i class="l">Later</i><b>Station operators</b>Cargo to and from the new private stations.</div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div class="chg">
+      <div><b>Research</b><span>Wait for an ISS slot; samples back 2–3×/yr</span><span>Fly when ready; samples land near the lab</span></div>
+      <div><b>Manufacturing</b><span>Few ways home for products</span><span>Products return at 2g, ready to use</span></div>
+      <div><b>Testing</b><span>Tested hardware rarely seen again</span><span>Hardware comes back for inspection</span></div>
+    </div>
+    <div class="grid">
+      <div class="box stat"><b class="cc">$0.5–1.5B</b><span>global market for re-entry services (Inbound's own estimate)</span></div>
+      <div class="box stat"><b class="hc">$2.8–4.2B</b><span>revenue opportunity in space pharma alone (McKinsey, 2022)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9b DEMAND + FLIGHT ECONOMICS (NEW, from GTM pp.5-6) -->
+<style>
+.dsig{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.dsig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dsig div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.dsig b{display:block;font:700 24px 'Space Grotesk';color:var(--ink)}
+.dsig em{display:block;font-style:normal;font-weight:600;color:var(--c);font-size:12px;margin-bottom:2px}
+.hand{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px}
+.hand span{background:var(--p);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}
+.hand.in span{border-color:var(--h);background:#ff7a3d14}
+.hand i{color:var(--mute);font-style:normal}
+</style>
+<section class="pg" data-id="economics" data-t="Demand & flight maths"><div class="wrap">
+  <div><p class="kick">Who already pays to go up and come back, and what one flight earns</p><h2>Each flight is priced at $12M. Launch eats $7M. About $3M (25%) is left.</h2></div>
+  <div class="dsig">
+    <div><em>ISRO POEM-4</em><b>24</b>payloads on one hosted platform (14 ISRO/govt, 10 others). POEM-3 hosted 8.</div>
+    <div><em>Bharatiya Antariksh</em><b>2028</b>first module of India's own station; operational by 2035.</div>
+    <div><em>Axiom-4</em><b>7</b>Indian experiments flown and returned, Jun–Jul 2025.</div>
+    <div><em>ISRO, Jan 2026</em><b>IMEx</b>open call for microgravity experiments, incl. in-space manufacturing.</div>
+    <div><em>US Air Force → Varda</em><b>$108M</b>$48M AFRL (2024) + $60M SpaceWERX (2023) for return flights.</div>
+    <div><em>ESA, Sep 2026</em><b>€760M</b>for The Exploration Company's Nyx cargo capsule and two missions.</div>
+    <div><em>NASA in-space production</em><b>$60M+</b>seed funding for a dozen-plus technologies ($21M in 2022).</div>
+    <div><em>ISS National Lab</em><b>114</b>sponsored payloads delivered in 2025, a record.</div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div class="box"><h3>Eight hand-offs today. Three with Inbound.</h3>
+      <p class="small" style="margin:4px 0 0">Today, via the space station:</p>
+      <div class="hand"><span>Researcher</span><i>→</i><span>Implementation partner</span><i>→</i><span>ISS National Lab</span><i>→</i><span>NASA</span><i>→</i><span>SpaceX Dragon up</span><i>→</i><span>ISS crew</span><i>→</i><span>Dragon down</span><i>→</i><span>Researcher</span></div>
+      <p class="small" style="margin:0">With Inbound:</p>
+      <div class="hand in"><span>Researcher or company</span><i>→</i><span>Implementation partner</span><i>→</i><span><b>Inbound</b>: launch, orbit, re-entry, landing</span></div>
+      <p style="font-size:14.5px;margin:0">5–6 re-entry missions fly worldwide each year today. Inbound's aim is <b class="hc">12+ a year</b>: one return every month.</p></div>
+    <div class="box"><h3>Economics of one flight (US$M)</h3>
+      <svg id="wfall" viewBox="0 0 440 230" role="img" aria-label="Waterfall chart: $12M revenue minus $7M launch, $0.75M vehicle share and $1.25M other costs leaves $3M margin"></svg>
+      <p class="small" style="margin:6px 0 0">Price: $120,000/kg × 100 kg. Vehicle: $3M to build plus $0.5M upkeep after each of 9 re-flights = $7.5M over 10 flights, so $0.75M a flight. Flights planned: 1 (2029), 2 (2030), 4 (2031).</p></div>
+  </div>
+</div></section>
+
+<!-- 10 COMPETITION -->
+<style>
+.quad svg{max-height:330px}
+.cl{display:grid;gap:8px}
+.cl div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.cl b{font-family:'Space Grotesk'}
+.cl .x{color:var(--h2);font-size:12px;font-weight:700}
+</style>
+<section class="pg" data-id="competition" data-t="Competition"><div class="wrap">
+  <div><p class="kick">Competition</p><h2>Their claim: the only one aiming for gentle return with a simple design.</h2></div>
+  <div class="two" style="align-items:start">
+    <div class="vis fig box quad"><svg viewBox="0 0 420 330" role="img" aria-label="Competition quadrant: rough versus gentle return, simple versus complex engineering">
+      <rect x="40" y="10" width="370" height="280" fill="none" stroke="#232c40"/>
+      <path d="M225 10 V290 M40 150 H410" stroke="#232c40"/>
+      <rect x="226" y="11" width="183" height="138" fill="#ff7a3d10"/>
+      <g font-family="Inter" font-size="12" fill="#a3adc2"><text x="44" y="306">← rough (high-g)</text><text x="406" y="306" text-anchor="end">gentle (low-g) →</text><text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle">simple ↑ · complex ↓</text></g>
+      <g font-family="Space Grotesk" font-size="14" font-weight="600">
+        <circle cx="300" cy="70" r="8" fill="#ff7a3d"/><text x="314" y="75" fill="#ff7a3d">Inbound</text>
+        <circle cx="130" cy="60" r="6" fill="#a3adc2"/><text x="142" y="65" fill="#eef2f8">Arc (Inversion)</text>
+        <circle cx="110" cy="200" r="6" fill="#a3adc2"/><text x="122" y="205" fill="#eef2f8">Soyuz</text>
+        <circle cx="150" cy="240" r="6" fill="#a3adc2"/><text x="162" y="245" fill="#eef2f8">Dragon</text>
+        <circle cx="320" cy="230" r="6" fill="#a3adc2"/><text x="332" y="235" fill="#eef2f8">Dream Chaser</text>
+      </g></svg>
+      <p class="small">Their own map from the deck; they say placement isn't a ranking.</p></div>
+    <div><h3 style="margin-bottom:8px">Who else brings cargo back</h3>
+      <div class="cl">
+        <div><b>Varda Space</b><span><span class="x">GTM: CLOSEST COMPARABLE</span> US. W-5, its fourth re-entry, landed 29 Jan 2026 with a US Navy payload. $108M from the US Air Force.</span></div>
+        <div><b>The Exploration Co.</b><span><span class="x">IN GTM</span> Europe. Nyx cargo capsule. $770M in contracts since 2021 (90% from Axiom, Vast, Starlab) plus €760M from ESA.</span></div>
+        <div><b>ISRO POEM</b><span><span class="x">IN GTM</span> India. The incumbent for hosting Indian experiments in orbit, but it doesn't bring them back.</span></div>
+        <div><b>Inversion (Arc)</b><span>US. Small capsule for fast cargo delivery, defence focus.</span></div>
+        <div><b>Dream Chaser</b><span>US (Sierra Space). Big spaceplane for ISS cargo; gentle, but very complex.</span></div>
+        <div><b>ATMOS, Space Forge</b><span><span class="x">NOT IN DECK</span> Europe/UK. Return capsules and in-orbit manufacturing.</span></div>
+      </div>
+      <p class="small" style="margin-top:8px">GTM's claim: Inbound is the only Indian company aiming to return cargo, with guided landing on land. The seed deck's quadrant left Varda out; the GTM plan does include it.</p></div>
+  </div>
+</div></section>
+
+<!-- 11 MODEL & SUBSYSTEMS -->
+<style>
+.subs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.sb{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sb h3{font-size:16.5px}.sb p{font-size:13.5px;color:var(--mute);margin:2px 0 8px}
+.trl{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.trl i{height:8px;border-radius:2px;background:#232c40}.trl i.on{background:var(--g)}
+.sb .row{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--mute)}
+.sb .row b{color:var(--ink);font-family:var(--mono);font-weight:500}
+</style>
+<section class="pg" data-id="model" data-t="Business model"><div class="wrap">
+  <div class="two">
+    <div><p class="kick">How they make money</p><h2>Eight products, three businesses, one engineering base.</h2></div>
+    <p class="lead">Building a spacecraft means building parachutes, thrusters, solar panels and navigation boxes in-house. Each is sellable on its own to defence, drone and satellite companies, so revenue starts in 2027, before the first space trip.</p>
+  </div>
+  <div class="grid">
+    <div class="box stat"><b class="hc num">$2.9–5.5B</b><span>total 2030 market (TAM) across the seven non-spacecraft products</span></div>
+    <div class="box stat"><b class="cc num">$869M</b><span>the part they say they can serve (SAM)</span></div>
+    <div class="box stat"><b class="gc num">2027</b><span>first revenue: PADS and Cargo Chutes in Q1, DSPS in Q2</span></div>
+  </div>
+  <div class="subs" id="subs"></div>
+  <p class="small">TRL = Technology Readiness Level, 1 (idea) to 9 (proven in use). Green bars show their claimed level (GTM plan). TAM/SAM are Inbound's own 2030 estimates. Open the <b>Product files</b> page for each one in detail.</p>
+</div></section>
+
+<!-- 11b PRODUCT FILES (NEW, from Products & Tech docs + GTM pp.8-17) -->
+<style>
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptabs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--p);color:var(--mute);font:500 14px Inter;cursor:pointer}
+.ptabs button.cur{color:#1a0800;background:var(--h);border-color:var(--h);font-weight:600}
+.pf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.pf{grid-template-columns:minmax(0,1fr)}}
+.pf h3{font-size:22px}
+.pf .sub{color:var(--c);font-size:13.5px;font-weight:600;margin:2px 0 8px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:600px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kv div{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.kv b{display:block;font:700 17px 'Space Grotesk';color:var(--ink)}
+.pfl h4{font:600 14px 'Space Grotesk';color:var(--h2);margin:10px 0 4px}
+.pfl ul{margin:0;padding-left:18px;font-size:14px}.pfl li{margin-bottom:4px}
+.pimgs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.pimgs img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+.noimg{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-size:13.5px}
+.comp{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.comp td{padding:5px 6px;border-bottom:1px solid #1a2233;vertical-align:top}.comp td:first-child{font-weight:600;white-space:nowrap}
+</style>
+<section class="pg" data-id="products" data-t="Product files"><div class="wrap">
+  <div><p class="kick">Every product in the data room, one tab each</p><h2>Seven products besides the spacecraft. Parachutes sell first.</h2></div>
+  <div class="ptabs" id="ptabs" role="tablist" aria-label="Products"></div>
+  <div class="box" id="pfile" aria-live="polite"></div>
+</div></section>
+
+<!-- 12 REVENUE -->
+<style>
+.rv{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:4em minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.rr .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#131a2a}
+.rr .bar i{height:100%;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rr b{font:700 18px 'Space Grotesk'}.rr .v{text-align:right;font:600 16px var(--mono)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.calc label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;margin-top:10px}
+.calc output{color:var(--ink);font-weight:600}
+.calc input{width:100%;accent-color:var(--h);min-height:30px}
+.res{font:700 clamp(40px,6vw,60px)/1 'Space Grotesk';color:var(--h);margin-top:12px}
+</style>
+<section class="pg" data-id="revenue" data-t="Revenue plan"><div class="wrap">
+  <div><p class="kick">Their forecast (3–5 year plan + GTM)</p><h2>$2M in 2027 to $85M in 2031, with return trips becoming the biggest piece.</h2></div>
+  <div class="grid">
+    <div class="box stat"><b class="hc num">$165M</b><span>five-year cumulative revenue, 2027–2031</span></div>
+    <div class="box stat"><b class="cc num">1 → 4</b><span>return flights a year, 2029 to 2031</span></div>
+    <div class="box stat"><b class="gc num">56%</b><span>of 2031 revenue from return missions</span></div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div class="box">
+      <div class="rv" id="rv"></div>
+      <div class="lg" style="margin-top:12px"><span><i style="background:var(--c)"></i>Parachutes (PADS)</span><span><i style="background:var(--g)"></i>Spacecraft parts</span><span><i style="background:var(--h)"></i>Return trips</span></div>
+      <p class="small" style="margin-top:10px">2029 = 1,000 parachutes × $10k + $1M parts + 1 flight × 100 kg × $120k/kg. 2031 = 3,000 × $10k + $7M + 4 flights. 2028 and 2030 are interpolated in the GTM, but spelled out in the 3–5 year plan.</p>
+      <h3 style="margin-top:12px">Milestones behind the numbers</h3>
+      <ul class="t" style="font-size:14px;margin-top:6px">
+        <li><b>2027:</b> iDEX contract, DSPS drop tests and first sales, HDRM and thruster development.</li>
+        <li><b>2028:</b> demonstrator mission (H2); HDRM and thruster sales start.</li>
+        <li><b>2029:</b> first commercial flight; 1,000 PADS units; solar panels and INS sales start.</li>
+        <li><b>2030:</b> defence uses of the spacecraft; docking and berthing development begins.</li>
+        <li><b>2031:</b> three flights (plan text) or four (revenue table) · 3,000 PADS units.</li></ul>
+      <p class="small" style="margin-top:6px">Their own plan file notes the PADS / DSPS / Cargo Chute split by units and price is still to be added.</p>
+    </div>
+    <div class="box calc">
+      <h3>Play with the assumptions</h3>
+      <p class="small">Starts at their 2031 numbers. The price per kg is the biggest swing factor.</p>
+      <label>Return flights a year <output id="oF"></output></label><input type="range" id="iF" min="0" max="12" value="4">
+      <label>Price per kg brought home <output id="oP"></output></label><input type="range" id="iP" min="20" max="200" step="10" value="120">
+      <label>Parachute systems sold <output id="oU"></output></label><input type="range" id="iU" min="0" max="5000" step="250" value="3000">
+      <div class="res num" id="oR"></div>
+      <p class="small" id="oT" style="margin:4px 0 0"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 12b TRACTION (NEW, from Traction.docx + monthly updates) -->
+<style>
+.trc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.trc div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.trc b{display:block;font:700 17px 'Space Grotesk';margin-bottom:2px}
+.trc i{font-style:normal;font-size:12px;font-weight:700;color:var(--g)}
+.mou{display:grid;gap:6px}
+.mou div{display:grid;grid-template-columns:minmax(0,12em) 5.5em minmax(0,1fr);gap:10px;font-size:13.5px;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.mou b{font-family:'Space Grotesk'}.mou span:nth-child(2){color:var(--c);font-size:12.5px}
+@media(max-width:640px){.mou div{grid-template-columns:minmax(0,1fr)}}
+.evs{display:grid;gap:6px;font-size:13.5px}
+.evs div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
+.evs b{font-family:var(--mono);font-size:12px;color:var(--h2)}
+</style>
+<section class="pg" data-id="traction" data-t="Traction"><div class="wrap">
+  <div><p class="kick">What they've actually done</p><h2>Real hardware is moving: a 1 km parachute drop, two thrusters fired, an Army shortlist.</h2></div>
+  <div class="trc">
+    <div><i>Jul 2025</i><b>$1M pre-seed</b>Led by Speciale Invest, with Piper Serica and AC Ventures.</div>
+    <div><i>29 Oct 2026</i><b>iDEX OC-17 provisional winner</b>The Indian Army's innovation challenge picked PADS. Contract expected by March 2027.</div>
+    <div><i>Sep 2026</i><b>1 km PADS drop test</b>Steerable parachute tested from 1 km. Earlier: 100+ drops from 120 m.</div>
+    <div><i>2026</i><b>1 N and 10 N green thrusters fired</b>In-house, nitrous oxide mono-propellant. 20 N in development.</div>
+    <div><i>Ongoing</i><b>NITK Surathkal</b>Heat shield (TPS) being tested at NITK facilities.</div>
+    <div><i>2026</i><b>White paper</b>Vishal Reddy co-authored <i style="color:var(--ink);font-weight:500">India's National Strategy for Orbital Biomanufacturing and the Space Bioeconomy (2026–2040)</i>.</div>
+    <div><i>Oct 2026</i><b>Research papers</b>Two engineers presented at NCMDAO 2026 (NIT Nagaland); slated for a Springer proceedings book.</div>
+    <div><i>Oct 2026</i><b>IN-SPACe talks</b>Discussions on India's re-entry rules described as productive.</div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div class="box"><h3 style="margin-bottom:8px">9 MoUs (traction doc)</h3><div class="mou">
+      <div><b>Space Angel</b><span>Australia</span><span>Recovery sites for testing and re-entry landing. 5-year pact (Sep 2026).</span></div>
+      <div><b>ResearchSat</b><span>Australia</span><span>Implementation partner; space bioreactor payload on the first flight.</span></div>
+      <div><b>IDDK</b><span>Japan</span><span>Implementation partner; bio-experiment payload on the first flight.</span></div>
+      <div><b>SSIP</b><span>Switzerland</span><span>Door to European research customers (purpose blank in traction doc).</span></div>
+      <div><b>Skynopy</b><span>France</span><span>Global ground-station network for mission links.</span></div>
+      <div><b>IARI</b><span>India</span><span>Joint R&amp;D on space food.</span></div>
+      <div><b>Govt. of Tamil Nadu</b><span>India</span><span>Permissions, and eventual access to the SSLV launch complex at Kulasekarapattinam.</span></div>
+      <div><b>CoE SpaceTech, Karnataka</b><span>India</span><span>Bengaluru ecosystem, government channels, funding visibility.</span></div>
+      <div><b>IN-SPACe</b><span>India</span><span>Access to ISRO facilities for technical and testing support.</span></div>
+    </div></div>
+    <div class="box"><h3 style="margin-bottom:8px">Out in the ecosystem</h3><div class="evs">
+      <div><b>12 Oct 26</b><span>Goldman Sachs Private Wealth SE Asia investor conference, Singapore: Capt. Bhutey on the space-economy panel.</span></div>
+      <div><b>27–28 Oct</b><span>Swavlamban 2026, New Delhi: showed PADS to the Chief of Defence Staff and the Navy chief.</span></div>
+      <div><b>29 Oct</b><span>ESTIC 26, New Delhi: panel moderated by the Secretary, Department of Space.</span></div>
+      <div><b>17–19 Nov</b><span>Bengaluru Tech Summit: exhibiting, and a speaker slot.</span></div>
+      <div><b>23–24 Nov</b><span>Indian International Space Conclave 2026, New Delhi: speaker.</span></div>
+      <div><b>Sep 2026</b><span>Bengaluru Space Expo: Australian delegation, Space Angel deal.</span></div>
+      <div><b>2024–25</b><span>AWS / T-Hub accelerator (top 24 of 150) · IITMIC–Boeing Startup Day · S-Booster finalist, Tokyo 2025.</span></div>
+    </div>
+    <p class="small" style="margin-top:8px">Still missing: a signed paid order or LOI with a price. The MoUs are partnerships, not purchase commitments.</p></div>
+  </div>
+</div></section>
+
+<!-- 13 TEAM -->
+<style>
+.team{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.pp{display:flex;gap:12px;align-items:flex-start}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 17px 'Space Grotesk';color:#04060b}
+.pp p{font-size:14px;margin:2px 0 0;color:var(--mute)}
+.adv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));font-size:14px}
+.adv div{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.adv b{display:block}
+.disc{display:grid;gap:6px}
+.dr{display:grid;grid-template-columns:8em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-size:13.5px}
+.dr i{display:block;height:12px;border-radius:3px;background:var(--c)}
+</style>
+<section class="pg" data-id="team" data-t="Team"><div class="wrap">
+  <div><p class="kick">Who's building it</p><h2>An ex-ISRO engineer, a naval aviator and an ex-Tesla operator, with a 28-person team in Chennai.</h2></div>
+  <div class="team">
+    <div class="box pp"><img class="av" src="assets/founder-aravind.jpg" alt="Dr. Aravind I B" style="object-fit:cover"><div><h3>Dr. Aravind I B</h3><p><b style="color:var(--ink)">Co-founder, CEO &amp; CTO</b> · PhD Aerospace, IIT Madras · worked at VSSC (ISRO) and the National Centre for Combustion R&amp;D. Undergrad project: intake cowl-opening mechanism for ISRO's scramjet demonstrator (flown Aug 2016). Worked on liquid rocket engine combustion instability.</p></div></div>
+    <div class="box pp"><img class="av" src="assets/founder-abhijit.jpg" alt="Capt. Abhijit Bhutey" style="object-fit:cover"><div><h3>Capt. Abhijit Bhutey (Retd.)</h3><p><b style="color:var(--ink)">Co-founder, CBO</b> · 22 years as a naval aviator and fighter pilot. Inducted and ran a 4+ generation carrier aircraft squadron. IIM Ahmedabad (business management), master's in aviation law from NALSAR. The public face at defence and space events.</p></div></div>
+    <div class="box pp"><img class="av" src="assets/founder-vishal.jpg" alt="Vishal Reddy C" style="object-fit:cover"><div><h3>Vishal Reddy C</h3><p><b style="color:var(--ink)">Co-founder, COO</b> · engineering programme manager intern at Tesla; led 15+ projects and helped ramp Model Y production at Giga Texas. Postgrad in engineering management, Columbia. Co-author of a national space bioeconomy white paper.</p></div></div>
+  </div>
+  <p class="small" style="margin:-8px 0 0">Ownership split: the founders doc has a "Role and ownership" heading but gives roles only. No cap table in the folder.</p>
+  <div class="two" style="align-items:start">
+    <div><h3 style="margin-bottom:8px">Advisors <span class="small">(tap a name for the full bio)</span></h3><div class="adv" id="advs"></div></div>
+    <div style="display:grid;gap:12px">
+      <figure class="photo"><img style="max-height:230px;object-fit:cover" src="assets/team.jpg" alt="Group photo of the Inbound Aerospace team, about 28 people in black Inbound polo shirts" loading="lazy"><figcaption>The team, from the data room.</figcaption></figure>
+      <div class="box"><h3>Engineers by discipline</h3><div class="disc" id="disc" style="margin-top:8px"></div>
+      <p class="small" style="margin-top:8px"><b style="color:var(--ink)">Team doc:</b> 28 full-time (23 engineers across 9 disciplines, 3 co-founders, 2 business/ops). Leads come from ISRO (VSSC), DRDO (ADA), Boeing, IISc, IIT Bombay, IIT Hyderabad, NIT Calicut, NITK, VIT and NIFT. Each core asset (spacecraft bus, PADS, DSPS, HDRM) has its own lead. In-house: flight avionics, aerothermal structural analysis, GNC, propulsion, parachute recovery. Chart above is the deck's split of 22.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 13b PRESS (NEW, from PR/Inbound Aerospace Coverage.xlsx) -->
+<style>
+.adv details{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.adv summary{cursor:pointer;list-style:none}.adv summary::-webkit-details-marker{display:none}
+.adv summary b{display:block}.adv summary span{color:var(--mute);font-size:13px}
+.adv details[open]{grid-column:1/-1;border-color:var(--c)}
+.adv details ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#d3dae6}.adv details li{margin-bottom:5px}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbar input{flex:1;min-width:180px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--p);color:var(--ink);padding:0 12px;font:15px Inter}
+.plist{display:grid;gap:6px}
+.plist a{display:grid;grid-template-columns:6.4em minmax(0,11em) minmax(0,1fr);gap:12px;align-items:baseline;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:14px}
+.plist a:hover{border-color:var(--c)}
+.plist .d{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.plist .o{font-weight:600;color:var(--c)}
+.plist .tg{font-size:11px;font-weight:700;color:var(--h2);margin-left:6px}
+@media(max-width:640px){.plist a{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="pg" data-id="press" data-t="Press"><div class="wrap">
+  <div><p class="kick">Media coverage · Sep to Nov 2026</p><h2><span id="pcount">43</span> pieces of coverage in three months, mostly the Australia deal and the PADS drop test.</h2></div>
+  <div class="pbar"><div class="chips" id="pchips" style="margin:0"></div><input id="pq" type="search" placeholder="Search outlet or headline" aria-label="Search coverage"></div>
+  <div class="plist" id="plist"></div>
+  <p class="small">From the PR coverage tracker in the data room. Two print clippings (Deccan Chronicle, Dataquest) link to the company's clipping deck, which may need access.</p>
+</div></section>
+
+<!-- 14 ASK -->
+<style>
+.fund{display:flex;height:60px;border-radius:12px;overflow:hidden}
+.fund div{display:grid;place-items:center;font:600 14px 'Space Grotesk';color:#04060b;white-space:nowrap;overflow:hidden;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.fl{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));margin-top:10px;font-size:14px}
+.fl span i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.ph{grid-template-columns:minmax(0,1fr)}}
+.ph .box{font-size:14px}.ph .box.now{border-color:var(--h);background:#ff7a3d10}
+.ph h3{font-size:17px}.ph .small{margin:0 0 6px}
+</style>
+<section class="pg" data-id="ask" data-t="The ask"><div class="wrap">
+  <div><p class="kick">The ask</p><h2>$10M seed to build and qualify the first orbital spacecraft, MVP-1.</h2></div>
+  <div class="box">
+    <div class="fund" id="fund"></div>
+    <div class="fl" id="fl"></div>
+  </div>
+  <div class="ph">
+    <div class="box"><h3>Pre-seed · done</h3><p class="small">$1M · Speciale, Piper Serica, AC Ventures</p>8 km drop test · preliminary design review (PDR) · until early 2027</div>
+    <div class="box now"><h3 class="hc">This $10M seed</h3><p class="small">2027–28</p>30 km drop test · critical design review · engineering + flight test articles · environmental testing · qualification · launch booking · first PADS sale May 2027</div>
+    <div class="box"><h3>Pre-Series A</h3><p class="small">2028 onwards</p>MVP-1 launch · first commercial orbital return · then regular missions</div>
+  </div>
+  <p class="say">Valuation and lead investor for this round are not in the deck. A $10M seed is large for India; it implies the actual orbital flight may need the next round.</p>
+</div></section>
+
+<!-- 14b DATA-ROOM CHECKS (NEW) -->
+<style>
+.chk{width:100%;border-collapse:collapse;font-size:13.5px}
+.chk th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.chk td{padding:8px;border-bottom:1px solid #1a2233;vertical-align:top}
+.chk td:first-child{font-weight:600;font-family:'Space Grotesk';white-space:nowrap}
+.chk td:last-child{color:var(--h2)}
+@media(max-width:700px){.chk thead{display:none}.chk tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.chk td{display:block;border:0;padding:2px 4px}}
+</style>
+<section class="pg" data-id="checks" data-t="What doesn't match"><div class="wrap">
+  <div><p class="kick">Cross-checking the folder against itself</p><h2>Most numbers line up. These ones don't, and they're easy questions for the call.</h2></div>
+  <div class="box" style="overflow-x:auto"><table class="chk"><thead><tr><th>Item</th><th>What the files say</th><th>Ask</th></tr></thead><tbody>
+    <tr><td>First orbital flight</td><td>Q1 2028 (mid-2025 press) · H1 2028 (Businessline, Sep 2026) · H2 2028 (seed deck, spacecraft doc) · Q4 2028 (GTM)</td><td>Which date is the plan, and what moved it?</td></tr>
+    <tr><td>Design reviews</td><td>PDR Jan 2027, CDR May 2027 (spacecraft doc) · PDR Q1, CDR Q3 or Q4 2027 (GTM)</td><td>Current CDR date?</td></tr>
+    <tr><td>Spacecraft / thruster TRL</td><td>System TRL 3.5, thrusters TRL 4 (product docs) · TRL 4 and TRL 5 (GTM)</td><td>What test moved them up?</td></tr>
+    <tr><td>PADS weight classes</td><td>200 / 2,000 / 4,500 kg (PADS doc) · 200 / 900 / 4,000 kg (GTM); IDRW reported a "2-tonne" test</td><td>Which classes exist, and which was dropped from 1 km?</td></tr>
+    <tr><td>iDEX contract timing</td><td>~Feb 2027 (3–5 yr plan) · by March 2027 (traction, PADS doc) · Q1 2027 (GTM)</td><td>Contract value and number of units?</td></tr>
+    <tr><td>1 km drop test</td><td>Sep 2026 (traction, PADS doc) · reported as October news (Nov update) · press 12 Nov 2026</td><td>Minor; confirm date and accuracy achieved.</td></tr>
+    <tr><td>Headcount</td><td>27 (seed deck) · 25 (Oct update) · 28 full-time, 23 engineers (team doc)</td><td>Minor.</td></tr>
+    <tr><td>Facility size</td><td>8,500 sq ft (seed deck) · 7,500 sq ft (Oct update)</td><td>Minor.</td></tr>
+    <tr><td>MoU count</td><td>9 MoUs (traction doc) · "five MoUs across four countries" (GTM, foreign only)</td><td>Which carry money or committed payloads?</td></tr>
+    <tr><td>Subsystem sales start</td><td>HDRM and thrusters sell from 2028 (plan) · thrusters from 2029, HDRM Q1 2028 (GTM)</td><td>Minor.</td></tr>
+    <tr><td>2031 flights</td><td>4 flights (revenue table) · "three flights" (same plan's milestone list)</td><td>3 or 4? It's $12M of revenue.</td></tr>
+    <tr><td>Acronyms</td><td>Team doc expands PADS as "Payload Accommodations &amp; Delivery System" and DSPS as "Descent &amp; Service Propulsion System"; product docs say Precision Aerial Delivery System and Drone Safety Parachute System</td><td>Housekeeping; team doc looks stale.</td></tr>
+    <tr><td>Jul 2024 newsletter</td><td>"Coming month" section still holds template filler text (a made-up product, "City X", "John")</td><td>Housekeeping; ignore that section.</td></tr>
+    <tr><td>Missing from folder</td><td>No cap table, valuation, financial statements, burn or runway, signed customer contracts, or the PADS / DSPS / Cargo split the plan itself says is still to be added</td><td>Request these.</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- 15 VIEW -->
+<style>
+.vw{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.vw h3{margin-bottom:8px}
+ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:9px}
+</style>
+<section class="pg" data-id="view" data-t="My view + questions"><div class="wrap">
+  <div><p class="kick">My view, in plain words</p><h2>Real gap, strong team, but almost everything that matters is still a design target.</h2></div>
+  <div class="vw">
+    <div class="box"><h3 class="gc">What's good</h3><ul class="t">
+      <li>Clear, timely gap: ISS retirement and record demand for return.</li>
+      <li>Credible builders: ISRO/DRDO engineers, ex-ISRO founder, senior ISRO and DRDO advisors.</li>
+      <li>Parts business (parachutes, thrusters, navigation) can earn money before orbit; PADS is TRL 6, has flown from 1 km, and is an Army iDEX provisional winner.</li>
+      <li>PADS priced 30% under the US system with ~40% margin; the US Army's own supplier delivered only 38 of 450 units on time, so speed is an opening.</li>
+      <li>Defence dual-use angle fits India's push for home-grown capability; seen by the CDS and Navy chief at Swavlamban.</li>
+      <li>9 MoUs, incl. a landing site in Australia and two first-flight payload partners.</li></ul></div>
+    <div class="box"><h3 class="hc">What worries me</h3><ul class="t">
+      <li>2g, 100 m landing and 8–10 reuses are all unflown targets. The spacecraft is TRL 3.5–4; the heat shield is TRL 3.</li>
+      <li>$120,000 per kg drives 56% of 2031 revenue. Launch alone is ~$7M of each $12M flight, so thin pricing room.</li>
+      <li>Varda already has four re-entries and $108M from the US Air Force; The Exploration Co. has ESA's €760M.</li>
+      <li>First mission keeps slipping (Q1 → H1 → H2 → Q4 2028). MoUs are partnerships, not paid orders.</li>
+      <li>No cap table, financials or valuation in the folder.</li></ul></div>
+  </div>
+  <div class="box"><h3>Ask these on the call</h3><ol class="q">
+    <li>iDEX OC-17: contract value, units and timing? Who buys PADS after the Army trials? Any return-mission customer with a price attached (IDDK, ResearchSat)?</li>
+    <li>Where does $120k/kg come from? What have pharma or research customers said they'd pay?</li>
+    <li>Valuation, round lead, and are Speciale and Piper Serica following on?</li>
+    <li>How will you test the heat shield before MVP-1? Built in-house or bought?</li>
+    <li>Which launcher for MVP-1, is it booked, and is launch cost inside the $10M?</li>
+    <li>Where in India will it land, and which government approvals (IN-SPACe, DGCA) do you need?</li>
+    <li>How do you beat Varda on price or speed, and why did the first mission move to H2 / Q4 2028?</li>
+    <li>Make or partner for parachutes (Gliders India, Kusumgar, Kohli)? Partnering halves the value kept: $50M vs $25M of 2030 SAM.</li>
+    <li>How much of HDRM and solar array development is IN-SPACe TAF funded (up to 60%)? Applied or approved?</li>
+    <li>Can you share the cap table, last 12 months of burn, and runway?</li></ol></div>
+</div></section>
+
+<!-- 15b DOCUMENTS (NEW) -->
+<style>
+.docs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.doc{display:block;background:var(--p);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.doc:hover{border-color:var(--h)}
+.doc img{display:block;width:100%;height:150px;object-fit:cover;object-position:top;background:#fff}
+.doc div{padding:10px 12px;font-size:13px;color:var(--mute)}.doc b{display:block;color:var(--ink);font-family:'Space Grotesk';font-size:15px}
+.tree{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));font-size:13.5px}
+.tree div{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tree b{display:block;font-family:'Space Grotesk';color:var(--h2);margin-bottom:4px}
+.tree span{display:block;color:#d3dae6}.tree a{color:var(--c)}
+</style>
+<section class="pg" data-id="docs" data-t="Documents"><div class="wrap">
+  <div><p class="kick">Source files</p><h2>The original documents, and where each one shows up on this site.</h2></div>
+  <div class="docs">
+    <a class="doc" href="docs/Inbound-Aerospace-GTM-Nov-2026.pdf" target="_blank" rel="noopener"><img src="assets/thumb-Inbound-Aerospace-GTM-Nov-2026.jpg" alt="" loading="lazy"><div><b>Go-to-market plan</b>Seed round, Nov 2026 · 17 pages · PDF</div></a>
+    <a class="doc" href="docs/Stakeholder-Update-Nov-2026.pdf" target="_blank" rel="noopener"><img src="assets/thumb-Stakeholder-Update-Nov-2026.jpg" alt="" loading="lazy"><div><b>Stakeholder update</b>November 2026 · 2 pages · PDF</div></a>
+    <a class="doc" href="docs/Stakeholder-Update-Oct-2026.pdf" target="_blank" rel="noopener"><img src="assets/thumb-Stakeholder-Update-Oct-2026.jpg" alt="" loading="lazy"><div><b>Stakeholder update</b>October 2026 · 3 pages · PDF</div></a>
+    <a class="doc" href="docs/Newsletter-Jul-2024.pdf" target="_blank" rel="noopener"><img src="assets/thumb-Newsletter-Jul-2024.jpg" alt="" loading="lazy"><div><b>Newsletter Vol. I</b>July 2024 · 3 pages · PDF</div></a>
+  </div>
+  <div class="tree">
+    <div><b>1. Corporate Overview</b><span>Overview · Certificate of Incorporation · DPIIT · GST · Udyam</span><a href="#company">→ Company file</a></div>
+    <div><b>2. GTM &amp; Commercial Strategy</b><span>Inbound Aerospace GTM (PDF above)</span><a href="#economics">→ Demand &amp; flight maths</a> · <a href="#products">Product files</a></div>
+    <div><b>3. Products &amp; Tech</b><span>Spacecraft · PADS · DSPS · HDRM · Rollable Solar Array · INS · Thrusters</span><a href="#vstatus">→ Vehicle status</a> · <a href="#products">Product files</a></div>
+    <div><b>4. Traction</b><span>Traction (funding, iDEX, tests, 9 MoUs, white paper)</span><a href="#traction">→ Traction</a></div>
+    <div><b>5. Business Plan &amp; Roadmap</b><span>3–5 year plan</span><a href="#revenue">→ Revenue plan</a> · <a href="#whynow">Why now</a></div>
+    <div><b>6. Founders, Team &amp; Organisation</b><span>Founder profiles · Advisors · Team</span><a href="#team">→ Team</a></div>
+    <div><b>7. Media</b><span>PR coverage tracker · monthly updates (PDFs above)</span><a href="#press">→ Press</a></div>
+  </div>
+  <p class="small">Registration certificates aren't bundled here because they carry tax IDs and personal contact details; their key facts are on the Company file page.</p>
+</div></section>
+
+<!-- 16 GLOSSARY -->
+<style>
+.gl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.gl div{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.gl b{font:700 17px 'Space Grotesk';color:var(--h2)}
+.gl em{display:block;font-style:normal;font-weight:600;margin:1px 0 3px}
+.src a{color:var(--c);overflow-wrap:anywhere}
+</style>
+<section class="pg" data-id="glossary" data-t="Words & sources"><div class="wrap">
+  <h2>Words you'll hear, and where this came from</h2>
+  <div class="gl">
+    <div><b>Re-entry</b><em>Coming back into the air from space</em>Air friction at ~28,000 km/h makes extreme heat.</div>
+    <div><b>Lifting body</b><em>Wingless shape that makes lift</em>Lets the craft glide and steer instead of falling.</div>
+    <div><b>TPS</b><em>Thermal Protection System</em>The heat shield on the belly.</div>
+    <div><b>PADS</b><em>Precision Aerial Delivery System</em>A steerable GPS-guided parachute; also sold for airdrops.</div>
+    <div><b>HDRM</b><em>Hold-Down and Release Mechanism</em>Locks panels during launch, releases them in orbit.</div>
+    <div><b>INS</b><em>Inertial Navigation System</em>Knows where it is without GPS, using motion sensors.</div>
+    <div><b>LEO</b><em>Low Earth Orbit</em>About 200–2,000 km up; where the ISS flies.</div>
+    <div><b>Free-flyer</b><em>Flies alone, no station needed</em>The craft itself is the lab in orbit.</div>
+    <div><b>Microgravity</b><em>Near-zero gravity</em>What objects in orbit experience.</div>
+    <div><b>TRL</b><em>Technology Readiness Level</em>1 = idea, 9 = proven in real use.</div>
+    <div><b>PDR / CDR</b><em>Preliminary / Critical Design Review</em>Formal sign-offs before building flight hardware.</div>
+    <div><b>MVP-1</b><em>Minimum Viable Product, mission 1</em>The first orbital flight, H2 2028.</div>
+    <div><b>DSPS</b><em>Drone Safety Parachute System</em>Pops a parachute when a drone fails in flight.</div>
+    <div><b>Cargo Chutes</b><em>Unguided cargo parachutes</em>PADS's cheaper sibling, no steering.</div>
+    <div><b>Downmass</b><em>Cargo coming down from orbit</em>Samples, space-made products, returned goods.</div>
+    <div><b>iDEX</b><em>Innovations for Defence Excellence</em>India's defence ministry startup challenge; OC-17 is the Army's problem statement.</div>
+    <div><b>IN-SPACe / TAF</b><em>India's space regulator / its Technology Adoption Fund</em>TAF covers up to 60% of a development plan.</div>
+    <div><b>SCOMET</b><em>India's export-control list</em>Needs a licence before exporting these items.</div>
+    <div><b>TAM / SAM</b><em>Total / serviceable market</em>Everything out there vs the slice they can realistically reach.</div>
+    <div><b>Green thruster</b><em>Non-toxic propellant</em>Here nitrous oxide, instead of toxic hydrazine.</div>
+  </div>
+  <div class="box src small"><b style="color:var(--ink)">Sources:</b> Inbound Aerospace seed deck (26 Nov); the company data room (corporate overview and certificates, GTM plan Nov 2026, product and tech files, traction, 3–5 year plan, founder/advisor/team files, PR tracker, monthly updates Jul 2024, Oct and Nov 2026). Press on the pre-seed round: <a href="https://www.outlookbusiness.com/corporate/iit-madras-incubated-start-up-inbound-aerospace-bags-1-mn-from-speciale-invest">Outlook Business</a> · <a href="https://cxotoday.com/media-coverage/inbound-aerospace-raises-1m-pre-seed-round-led-by-speciale-invest-to-build-autonomous-re-entry-spacecraft/">CXO Today</a> · <a href="https://entrackr.com/snippets/space-tech-startup-inbound-aerospace-raises-1-mn-in-seed-funding-round-9526624">Entrackr</a> · <a href="https://machinist.in/2025/07/inbound-aerospace-secures-investment-from-speciale-invest-for-reusable-spaceplane-development/">Machinist</a>. Competitor notes outside the deck are from general knowledge; verify before quoting.</div>
+</div></section>
+</main>
+
+<nav class="nav" aria-label="Page controls">
+  <button class="nb" id="prev" aria-label="Previous page">← Prev</button>
+  <span id="cnt"></span>
+  <button class="nb go" id="next" aria-label="Next page">Next →</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pages=[...document.querySelectorAll('.pg')];
+let cur=0;
+const rail=$('#rail');
+rail.innerHTML=pages.map((p,i)=>`<button class="rb" data-i="${i}">${p.dataset.t}</button>`).join('');
+const rbs=[...rail.querySelectorAll('.rb')];
+rbs.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+const hooks={};
+/* FIT: shrink each page so it fits the window without scrolling (desktop/laptop only) */
+function fit(pg){const w=pg.querySelector('.wrap');if(!w)return;w.style.zoom='';w.style.minHeight='';
+  if(innerWidth<860)return;const cs=getComputedStyle(pg),avail=pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-8;
+  w.style.minHeight='0';const need=w.scrollHeight;
+  if(need>avail){const z=Math.max(.82,avail/need);w.style.zoom=z;w.style.minHeight=(avail/z)+'px'}else w.style.minHeight=''}
+const fitAll=()=>pages.forEach(fit);
+addEventListener('resize',()=>fit(pages[cur]));
+if(document.fonts)document.fonts.ready.then(fitAll);
+function go(i,push=true){
+  i=Math.max(0,Math.min(pages.length-1,i));cur=i;
+  pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  rbs.forEach((b,k)=>b.classList.toggle('cur',k===i));
+  rbs[i].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  $('#chap').textContent=`${i+1}. ${pages[i].dataset.t}`;
+  $('#cnt').textContent=`${i+1} / ${pages.length}`;
+  $('#prog').style.width=((i+1)/pages.length*100)+'%';
+  $('#prev').disabled=i===0;$('#next').disabled=i===pages.length-1;
+  pages[i].scrollTop=0;
+  if(push&&location.hash!=='#'+pages[i].dataset.id)history.replaceState(null,'','#'+pages[i].dataset.id);
+  const h=hooks[pages[i].dataset.id];if(h)h();
+  fit(pages[i]);
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const fromHash=()=>{const k=pages.findIndex(p=>p.dataset.id===location.hash.slice(1));return k<0?0:k};
+addEventListener('hashchange',()=>go(fromHash(),false));
+
+/* starfield */
+const cv=$('#sky'),cx=cv.getContext('2d');let stars=[];
+const rs=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;stars=Array.from({length:160},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3*devicePixelRatio+.3,t:Math.random()*6}))};
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tw=t=>{cx.clearRect(0,0,cv.width,cv.height);for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/900+s.t);cx.fillStyle='#cfe2ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}if(!still)requestAnimationFrame(tw)};requestAnimationFrame(tw);
+
+/* microgravity lab */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const P=Array.from({length:22},()=>({x:rnd(14,86),y:rnd(14,106)})),B=Array.from({length:12},()=>({x:rnd(14,86),y:rnd(14,106),r:rnd(3,6)}));
+let orbit=false;
+function lab(){
+  const jar='<rect x="6" y="6" width="88" height="108" rx="10" fill="#0b1626" stroke="#63d2ff55"/>';
+  $('#l1').innerHTML=jar+P.map((p,i)=>`<circle cx="${p.x}" cy="${orbit?p.y:104-(i%4)*6}" r="3.5" fill="#ffc26b" style="transition:cy 1.2s"/>`).join('');
+  $('#l2').innerHTML=jar+B.map((b,i)=>`<circle cx="${b.x}" cy="${orbit?b.y:16+(i%3)*7}" r="${b.r}" fill="none" stroke="#63d2ff" style="transition:cy 1.2s"/>`).join('');
+  $('#l3').innerHTML=jar+(orbit?'<rect x="26" y="40" width="48" height="40" rx="4" fill="#48e39a" opacity=".85"/><text x="50" y="96" text-anchor="middle" font-size="10" fill="#48e39a" font-family="Inter">neat crystal</text>':'<path d="M30 100 C10 60 40 20 50 50 C60 80 90 60 70 20" stroke="#ff7a3d" stroke-width="3" fill="none" stroke-dasharray="5 5" class="trail"/><rect x="34" y="44" width="34" height="30" rx="3" fill="#ff7a3d" opacity=".5" transform="rotate(12 50 60)"/><text x="50" y="104" text-anchor="middle" font-size="10" fill="#ff7a3d" font-family="Inter">flawed crystal</text>');
+  $('#t1').textContent=orbit?'Everything stays evenly mixed':'Heavy bits fall to the bottom';
+  $('#t2').textContent=orbit?'Bubbles stay where they are':'Bubbles rise to the top';
+  $('#t3').textContent=orbit?'Calm liquid, neat crystal':'Swirling causes flaws';
+  $('#gE').classList.toggle('cur',!orbit);$('#gO').classList.toggle('cur',orbit);
+}
+$('#gE').onclick=()=>{orbit=false;lab()};$('#gO').onclick=()=>{orbit=true;lab()};lab();
+
+/* vehicle parts */
+const parts=[
+ {n:'Lifting-body shape',x:300,y:96,d:'The whole body is shaped like a flattened bullet, so air pushing on the belly creates lift. It glides home in a long, shallow path instead of plunging. That spreads the braking over more time, which is why the ride is gentle (2g) and why it can steer toward a landing spot.'},
+ {n:'Heat shield (TPS)',x:250,y:212,d:'The black underside takes the heat of re-entry, which can reach well over 1,000°C. For a reusable craft this is the hardest part: the shield must survive many trips without being replaced. Ask how they make and test it.'},
+ {n:'Thrusters',x:488,y:158,d:'Small rocket jets. In orbit they slow the craft down to start the trip home (de-orbit), and early in re-entry they help point it the right way.'},
+ {n:'Rear flaps',x:92,y:182,d:'Once the air gets thick enough, flaps at the back take over steering from the thrusters, like ailerons on a plane.'},
+ {n:'Rollable solar panels',x:100,y:135,d:'Unroll in orbit for power during long missions, then roll back up and stow before re-entry so they don\'t burn off. Also sold separately, e.g. for orbital data centres.'},
+ {n:'Guided parachute',x:150,y:150,d:'Not drawn above: it pops out near the end. A steerable parafoil, the same PADS system they sell for airdrops, guides it to a spot within about 100 m on land.'}];
+let pc=0;
+function part(i){pc=i;const p=parts[i];
+  $('#partBox').innerHTML=`<p class="kick">${i+1} of ${parts.length}</p><h3>${p.n}</h3><p style="font-size:15px;margin:6px 0 0">${p.d}</p>`;
+  $('#hs').innerHTML=parts.map((q,k)=>`<g class="hot${k===i?' cur':''}" data-k="${k}" role="button" tabindex="0" aria-label="${q.n}"><circle class="ring" cx="${q.x}" cy="${q.y}" r="13"/><text x="${q.x}" y="${q.y+4.5}" text-anchor="middle">${k+1}</text></g>`).join('');
+  $('#hs').querySelectorAll('.hot').forEach(g=>{g.onclick=()=>part(+g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();part(+g.dataset.k)}}});
+  $('#pbtn').innerHTML=parts.map((q,k)=>`<button class="${k===i?'cur':''}" data-k="${k}">${k+1}. ${q.n}</button>`).join('');
+  $('#pbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>part(+b.dataset.k));
+}
+part(0);
+
+/* mission */
+const ms=[
+ {n:'Launch',d:'Rides up on any capable rocket as a passenger. Inbound pays for a seat; it doesn\'t build launchers.',p:[70,300]},
+ {n:'Orbit',d:'Panels unroll; the cargo works in zero gravity for as long as the mission needs, days to weeks.',p:[280,70]},
+ {n:'De-orbit',d:'Thrusters fire against the direction of travel. That small slow-down is enough to start the fall home.',p:[430,90]},
+ {n:'Re-entry',d:'Hits the air at ~28,000 km/h. The belly glows; the body\'s lift keeps the braking gentle (2g target) and lets it steer.',p:[470,170]},
+ {n:'Descent',d:'Once slowed, a guided parachute (their own PADS) opens and steers toward the landing spot.',p:[440,250]},
+ {n:'Landing',d:'Touches down on land within about 100 m of the target. Refurbish, refill, fly again: 8–10 times per vehicle.',p:[410,312]}];
+let mi=0,mt=null;
+function mission(i){mi=i;const m=ms[i];
+  const path='M70 300 C70 150 150 70 280 70 C360 70 410 80 430 90 C460 110 475 140 470 170 C462 210 450 230 440 250 C430 275 418 295 410 312';
+  $('#msvg').innerHTML=`<rect width="560" height="360" fill="#050811"/><path d="M0 330 C180 300 380 300 560 330 V360 H0Z" fill="#123a63"/><path d="M0 322 C180 292 380 292 560 322" stroke="#63d2ff55" stroke-width="8" fill="none"/>
+  <path d="${path}" stroke="#232c40" stroke-width="3" fill="none"/>
+  ${i>=3?'<path d="M440 110 C470 130 478 150 470 170" stroke="#ff7a3d" stroke-width="10" opacity=".35" fill="none" class="glow"/>':''}
+  ${ms.map((s,k)=>`<circle cx="${s.p[0]}" cy="${s.p[1]}" r="${k===i?9:5}" fill="${k<=i?'#ff7a3d':'#232c40'}" stroke="#04060b" stroke-width="2"/><text x="${s.p[0]+(k<2?14:-14)}" y="${s.p[1]+(k===0?-8:4)}" text-anchor="${k<2?'start':'end'}" fill="${k===i?'#eef2f8':'#a3adc2'}" font-family="Inter" font-size="13" font-weight="${k===i?600:400}">${s.n}</text>`).join('')}
+  ${i===4||i===5?`<path d="M${m.p[0]-16} ${m.p[1]-26} C${m.p[0]-10} ${m.p[1]-40} ${m.p[0]+10} ${m.p[1]-40} ${m.p[0]+16} ${m.p[1]-26}Z" fill="#63d2ff"/>`:''}
+  <text x="20" y="30" fill="#a3adc2" font-family="Inter" font-size="12">Low Earth Orbit, ~400 km</text>`;
+  $('#msay').innerHTML=`<p class="kick">Stage ${i+1} of 6</p><h3>${m.n}</h3><p style="font-size:15px;margin:6px 0 0">${m.d}</p>`;
+  $('#steps').innerHTML=ms.map((s,k)=>`<button class="st${k===i?' cur':''}" data-k="${k}"><b>${k+1}. ${s.n}</b></button>`).join('');
+  $('#steps').querySelectorAll('.st').forEach(b=>b.onclick=()=>{clearInterval(mt);mission(+b.dataset.k)});
+}
+$('#mplay').onclick=()=>{clearInterval(mt);mission(0);mt=setInterval(()=>{if(mi>=5){clearInterval(mt);return}mission(mi+1)},1800)};
+mission(0);
+
+/* g-force */
+const gs=[['Space Shuttle',1.5,'#a3adc2'],['Inbound',2,'#ff7a3d'],['Crew Dragon',4.5,'#63d2ff'],['Soyuz',4.5,'#63d2ff'],['Soyuz (off-nominal)',8,'#ff6b7d']];
+const gbars=(on)=>{$('#gbars').innerHTML=gs.map(g=>`<div class="gr${g[0]==='Inbound'?' me':''}"><span>${g[0]}</span><div class="tr"><i style="width:${on?g[1]/8*100:0}%;background:${g[2]}"></i></div><span class="v num">${g[0]==='Space Shuttle'?'~':''}${g[1]===4.5?'4–5':g[1]}g${g[1]===8?'+':''}</span></div>`).join('')};
+hooks.gforce=()=>{gbars(false);requestAnimationFrame(()=>requestAnimationFrame(()=>gbars(true)))};
+let lv='I';
+function landing(){
+  const cap=lv==='C';
+  const pts=Array.from({length:30},(_,k)=>{const a=k*2.4,r=(k%7)/7;return cap?[200+Math.cos(a)*r*170,130+Math.sin(a)*r*70]:[200+Math.cos(a)*r*14,130+Math.sin(a)*r*14]});
+  $('#lsvg').innerHTML=`<rect width="400" height="260" rx="10" fill="${cap?'#0b2338':'#12241a'}"/>
+  ${cap?'<ellipse cx="200" cy="130" rx="178" ry="78" fill="none" stroke="#63d2ff" stroke-dasharray="5 5"/>':'<circle cx="200" cy="130" r="18" fill="none" stroke="#48e39a" stroke-width="2"/><rect x="168" y="70" width="64" height="30" rx="3" fill="#2b3a2f"/><text x="200" y="89" text-anchor="middle" fill="#cdf5df" font-family="Inter" font-size="11">lab</text>'}
+  ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${cap?'#63d2ff':'#48e39a'}"/>`).join('')}
+  <text x="12" y="248" fill="#a3adc2" font-family="Inter" font-size="12">${cap?'ocean splashdown zone: tens of km wide':'land target: ~100 m circle'}</text>`;
+  $('#ltxt').textContent=cap?'Capsules mostly fall ballistically; small errors grow into a landing zone kilometres wide, often at sea. Recovery ships then fetch the cargo.':'Gliding plus a steerable parachute lets Inbound aim. Landing near the customer\'s lab means samples are in hand within hours.';
+  $('#lC').classList.toggle('cur',cap);$('#lI').classList.toggle('cur',!cap);
+}
+$('#lC').onclick=()=>{lv='C';landing()};$('#lI').onclick=()=>{lv='I';landing()};landing();
+
+/* subsystems */
+const subs=[['Re-entry spacecraft','Return missions, $120k/kg',4,'by flights','$12M/flight','Q4 2028 flight'],['PADS guided parachute','Army, Air Force, Navy, disaster agencies',6,'$300–500M','$50M','Q1 2027'],['DSPS drone safety chute','Drone makers and operators',6,'$130–150M','$19M','Q2 2027'],['Cargo Chutes (unguided)','Same buyers as PADS',6,'$300–600M','$50M','Q1 2027'],['HDRM release mechanism','Satellite deployables, launchers',4,'$200M','$50M','Q1 2028'],['Rollable solar array','Return vehicles, orbital data centres',3,'$0.5–1B','$100M','2029'],['Green thrusters','Satellite builders',5,'$0.5–1.5B','$100M','2029'],['INS (GPS-denied)','Drone and defence integrators',4,'$1–1.5B','$500M','Q1 2028']];
+$('#subs').innerHTML=subs.map(s=>`<div class="sb"><h3>${s[0]}</h3><p>Sold to: ${s[1]}</p><div class="trl">${Array.from({length:9},(_,k)=>`<i class="${k<s[2]?'on':''}"></i>`).join('')}</div><div class="row"><span>TRL <b>${s[2]}</b>/9</span><span>Revenue <b>${s[5]}</b></span></div><div class="row"><span>TAM <b>${s[3]}</b></span><span>SAM <b>${s[4]}</b></span></div></div>`).join('');
+
+/* vehicle TRL table (NEW) */
+const vt=[['Whole spacecraft',3.5,'PDR Jan 2027'],['Descent system (parafoil)',6,'8 km drop test'],['Thrusters',4,'20 N firing'],['Rollable solar array',3,'Fund to TRL 9 via TAF'],['Heat shield (TPS)',3,'Testing at NITK']];
+$('#vtrl').innerHTML=vt.map(v=>`<tr><td>${v[0]}</td><td class="n">${v[1]}<span class="mini">${Array.from({length:9},(_,k)=>`<i class="${k<Math.round(v[1])?'on':''}"></i>`).join('')}</span></td><td>${v[2]}</td></tr>`).join('');
+
+/* flight economics waterfall (NEW) */
+(()=>{const st=[['Revenue',12,0,'#48e39a'],['Launch',-7,12,'#ff6b7d'],['Vehicle',-.75,5,'#ff6b7d'],['Other',-1.25,4.25,'#ff6b7d'],['Margin',3,0,'#ff7a3d']];
+ const y=v=>190-v*14, bw=56, gap=24;
+ let s=`<line x1="20" y1="190" x2="430" y2="190" stroke="#232c40"/>`;
+ st.forEach((d,k)=>{const x=30+k*(bw+gap),top=d[1]>0?d[2]+d[1]:d[2],bot=d[1]>0?d[2]:d[2]+d[1];
+  s+=`<rect x="${x}" y="${y(top)}" width="${bw}" height="${(top-bot)*14}" rx="4" fill="${d[3]}" opacity="${k===4?1:.85}"/>`+
+  `<text x="${x+bw/2}" y="${y(top)-6}" text-anchor="middle" fill="#eef2f8" font-family="JetBrains Mono" font-size="12">${d[1]>0?'':'−'}$${Math.abs(d[1])}M</text>`+
+  `<text x="${x+bw/2}" y="208" text-anchor="middle" fill="#a3adc2" font-family="Inter" font-size="12">${d[0]}</text>`;
+  if(k<4)s+=`<line x1="${x+bw}" y1="${y(k===0?12:bot)}" x2="${x+bw+gap}" y2="${y(k===0?12:bot)}" stroke="#a3adc2" stroke-dasharray="3 3"/>`});
+ s+=`<text x="410" y="226" text-anchor="end" fill="#ff7a3d" font-family="Inter" font-size="12" font-weight="600">~25% left per flight</text>`;
+ $('#wfall').innerHTML=s})();
+
+/* product files (NEW) */
+const PF=[
+ {k:'PADS',n:'PADS · Precision Aerial Delivery System',s:'TRL 6 · Army iDEX OC-17 provisional winner · revenue from Q1 2027',
+  kv:[['$14k / $42k','price, 2K / 10K class'],['~100 m','landing accuracy'],['$300–500M','2030 TAM'],['$50M','2030 SAM']],
+  what:['A steerable GPS-guided parachute that flies cargo from an aircraft to a chosen spot, within ~100 m of input coordinates.','If GPS is jammed or lost, it switches to its own sensors (in-house fallback navigation).','Three versions: 200, 900 and 4,000 kg (GTM); the PADS doc lists 200, 2,000 and 4,500 kg. The 4,000 kg version is for the Army iDEX contract.','Modelled on the US JPADS, which India currently imports. Priced 30% below the US: $14k vs $20k (2K class), $42k vs $60k (10K class), ~40% profit.'],
+  buy:['Indian Army, Air Force, Navy and disaster-management agencies.','Abroad: allied forces that already buy guided airdrop.','Also sells spares, repacking, software updates and recertification for every system in service.'],
+  done:['Provisional winner, Indian Army iDEX OC-17 (29 Oct 2026).','1 km drop test, Sep 2026. 100+ drops from 120 m before that.','GPS-free navigation fallback built in-house.','Shown to the CDS and Navy chief at Swavlamban 2026.'],
+  next:['iDEX contract and first paid order, ~Q1 / March 2027.','8 km drop (Jan 2027), 30 km drop (Q2 2027).','Army user trials, then Navy and Air Force; repeat service orders.','Air Droppable Container (ADC) for the Indian Navy.','Manufacturing partner tie-up.'],
+  extra:'<b>SAM build:</b> Indian forces 700 × $14k + 300 × $42k = $22.4M; plus exports, disaster/industry and services ≈ $50M. Make in-house keeps $50M; via partner (Gliders India, Kusumgar, Kohli) about $25M. Unit cost split: canopy $2.5k/$8.5k, avionics $5.5k/$15.2k, other $0.5k/$1.5k.',
+  comp:[['Airborne Systems, US','11–4,536 kg; JPADS for US Army and UAE. 2014 framework up to $30M for 110 heavy systems.'],['Wamore, US','91–13,600 kg; US Army 2K contractor FY24–26; 3,000+ delivered, but only 38 of 450 FY2025 units by Sep 2025.'],['MMIST, Canada','Sherpa line; buyers incl. Taiwan, Denmark, Colombia, France.'],['DRDO ADRDE, India','CADS-500 steerable chute, flew Dec 2021.'],['DRDO ADC-150, India','150 kg Navy container, no guidance; drops off Goa early 2026.']],
+  img:[['pads-drop-test.jpg','PADS drop test: green canopy over sandy ground'],['pads-brochure.jpg','PADS product brochure']]},
+ {k:'DSPS',n:'DSPS · Drone Safety Parachute System',s:'TRL 6 (on PADS heritage) · design frozen Nov 2026 · revenue from Q2 2027',
+  kv:[['Rs 1.5–2 lakh','15 kg / 25 kg drone (~$1.6–2.2k)'],['50 kg','max payload (brochure)'],['$130–150M','2030 TAM'],['$19M','2030 SAM']],
+  what:['A parachute that opens when a drone fails in flight, so drone and cargo come down safely. An iteration of PADS.','Sold as one complete system: parachute, ejector and trigger.','Brochure: 4–5 m/s descent, deploys in under 1 s, non-pyrotechnic, for rotary and fixed-wing UAVs.'],
+  buy:['Logistics and cargo, tactical, target and VTOL surveillance drone makers and operators; defence and disaster agencies.','Three ways to sell: fitted at manufacture, retrofit kits, and replacement after use (recurring).'],
+  done:['Ground testing.','Design frozen, test-ready (Nov 2026).'],
+  next:['DSPS drop tests, Q1 2027.','Commercial sales, Q2 2027.','Manufacturing partners for parachutes and avionics.','SCOMET export licence when exports begin.'],
+  extra:'<b>SAM build:</b> ~1,00,000 drones a year in India (civil + defence) × 10% fitted = 10,000 × Rs 1.75 lakh ≈ $19M. 38,475 civil drones were registered with DGCA at 31 Jan 2026.',
+  comp:[['Paras Aerospace','Exclusive ParaZero (Israel) partner since 2021, ASTM F3322.'],['Drone Rescue Systems','MoU with Roter Group on drone safety in India, Oct 2026.'],['Saubha Aerial Systems','Bengaluru, 2025. Mayday auto-trigger.'],['Gliders India','Lists parachute rescue for people and drones.']],
+  img:[['dsps-brochure.jpg','Drone Safety Chute product brochure']]},
+ {k:'Cargo Chutes',n:'Cargo Chutes · unguided',s:'TRL 6 · revenue from Q1 2027',
+  kv:[['−30%','vs US price'],['100 kg–4 t','load range'],['$300–600M','2030 TAM'],['$50M','2030 SAM']],
+  what:['The plain option for loads that don\'t need steering: PADS\'s lower-cost sibling, same buyers, aircraft and drop zones.','Each variant priced 30% below what the US Army pays for a comparable unguided system.','Each PADS sale replaces one unguided chute, so the two markets aren\'t simply additive.'],
+  buy:['Same buyers as PADS: the armed forces and disaster agencies.'],
+  done:['TRL 6.'],
+  next:['Design and bill of materials → drop tests alongside PADS → Army and Air Force trials → approved supplier, first orders. Dates not yet set.'],
+  extra:'<b>Value kept:</b> $50M if made in-house, $25M via a partner.',
+  comp:[['Gliders India, OPF Kanpur','State maker since 1962; heavy drop up to 3 t, P-7 up to 7 t. Also a possible partner.'],['DRDO ADRDE','Designs India\'s heavy drop; Type V platform 16 t, first C-17 drop Dec 2023.'],['BRS Aerospace, US','$17M Army contract for 3,500 cargo chutes (2009).']],img:[]},
+ {k:'HDRM',n:'HDRM · Hold-Down and Release Mechanism',s:'TRL 4 · revenue from Q1 2028',
+  kv:[['2–30 kN','five load classes'],['ms','release time'],['$200M','2030 TAM'],['$50M','2030 SAM']],
+  what:['Holds a folded solar panel, antenna, boom or parachute cover shut through launch, then lets go on command without a jolt.','Inert (no explosive), shock-free, low-power, resettable by hand, reusable.','Import substitute: this kind of mechanism has been imported into India for decades.','Classes: under 5 kN (booms, small panels), 5, 10, 20 and 30 kN (up to stage and fairing points on small launchers).'],
+  buy:['Satellite builders first (solar wings, antennas, booms), then launch, defence and test-vehicle makers; also UAVs and manned aviation.'],
+  done:['Engineering models held 50 kg.','Millisecond release achieved.','80% release rate.'],
+  next:['18-month plan to TRL 8 under IN-SPACe TAF (up to 60% funded): design reviews, prototypes, environmental and space-validation tests.','Flight to reach TRL 9 before 2028.','SCOMET export licence.'],
+  extra:'',
+  comp:[['EBAD, US','1.1–320 kN; 750+ platforms since 1998.'],['Glenair, US','1.3–89 kN.'],['Arquimea REACT, Spain','5, 15, 35 kN.'],['Airbus NELS, NL','Up to 15 kN.'],['Dcubed, Germany','0.25–15 kN.'],['ISRO URSC','Paraffin actuator.'],['TakeMe2Space, India','CubeHDRM, Rs 2.7 lakh (~$2,900).']],
+  img:[['hdrm-cad-1.jpg','HDRM CAD model, split view'],['hdrm-cad-2.jpg','HDRM CAD model, assembled with housing']]},
+ {k:'Solar Array',n:'Rollable Solar Array',s:'TRL 3 · revenue from 2029',
+  kv:[['Rolls in','and out, in orbit'],['First in India','to build one (claim)'],['$0.5–1B','2030 TAM'],['$100M','2030 SAM']],
+  what:['A thin, flexible blanket of solar cells, stored rolled for launch, lighter and more compact than rigid panels.','It can also retract in orbit, which rigid folded panels can\'t. That protects the panels and the hull shape for re-entry.','Their honest context: rolled arrays have flown since Redwire\'s ROSA (ISS, 2017); retraction is a known idea (ESA/MBB 1984, Hubble). The edge is a retractable array made in India for return vehicles.'],
+  buy:['Spacecraft and satellite builders, re-entry companies, orbital data centres; exports planned.'],
+  done:['Concept and design developed in-house.'],
+  next:['Fund to TRL 9 under TAF → fly on own vehicle → return vehicles → exports and Indian builders.'],
+  extra:'<b>Sense check:</b> $0.5–1B is 2.5–5% of the $20.4B satellite manufacturing industry.',
+  comp:[['Redwire, US','ROSA / iROSA 3.3–37 kW a wing; ELSA up to 5 kW.'],['Thales Alenia, EU','Flexible LEO array, in study.'],['Northrop Grumman, US','UltraFlex and MegaFlex fan arrays.'],['MMA Design, US','Small-sat arrays.'],['Dhruva, Ananth, DHV (India)','Rigid or hinged panels.']],img:[]},
+ {k:'Thrusters',n:'Green thrusters · 1, 10 and 20 N',s:'TRL 4 (doc) / TRL 5 (GTM) · revenue from 2029',
+  kv:[['N₂O','non-toxic mono-propellant'],['1 + 10 N','fired'],['$0.5–1.5B','2030 TAM'],['$100M','2030 SAM']],
+  what:['Small engines that move and point a satellite and bring it down at end of life.','Run on nitrous oxide, so no hazardous fuel to handle.','The spacecraft needs them anyway; building in-house cuts cost and creates a product.','Europe\'s move away from hydrazine (on the EU REACH watch list since 2011) may favour non-hydrazine thrusters.'],
+  buy:['Global re-entry players and satellite builders; Indian builders first.'],
+  done:['1 N green thruster fired.','10 N green thruster fired.'],
+  next:['Qualify the 20 N thruster.','Fly on the 2028 demonstrator for flight heritage.','Sell to Indian builders from 2029; exports after heritage and SCOMET licence.'],
+  extra:'',
+  comp:[['Manastu Space, India','Vyom-2U, 1.1 N, peroxide/alcohol.'],['Bellatrix Aerospace, India','Rudra 1, 5, 100 N, HAN-based.'],['ISRO LPSC','10 N bipropellant; experimental green 10 N.'],['Dawn Aerospace, NZ/NL','B1 ~1 N, B20 ~20 N, nitrous/propylene.'],['Bradford Space','1, 5, 22 N green.'],['L3Harris, Moog, ArianeGroup','Hydrazine, 0.2–40 N.']],
+  img:[['thruster-firing.jpg','Green thruster firing on a test stand']]},
+ {k:'INS',n:'INS · Inertial Navigation System',s:'TRL 4 · revenue from Q1 2028',
+  kv:[['GPS-denied','keeps working when jammed'],['From PADS','same navigation'],['$1–1.5B','2030 TAM'],['$500M','2030 SAM']],
+  what:['A small unit that tracks position from motion sensors and a compass, fused through a filter; GNSS and air-pressure data correct drift.','Comes from the navigation built for PADS; today a capability inside PADS, not yet a separate product.','Jamming is a growing problem for drones and airdrops; GPS-denied navigation is becoming a requirement.'],
+  buy:['Drone makers, airdrop programmes, strike drones and loitering munitions, MALE aircraft, guided munitions, unmanned ground / sea vehicles.'],
+  done:['Reduced-order INS already used in drop tests.'],
+  next:['GPS-denied navigation from their own motion model.','Package as a standalone module and publish test data, Q2 2027.','Prove no-GPS performance in flight, Q2 2027.','SCOMET export licence.'],
+  extra:'<b>Their competition note:</b> many GPS-aided units exist; none they found is built for a short, unpowered descent like PADS.',
+  comp:[['VectorNav, Xsens, MicroStrain','GPS-aided MEMS units.'],['Advanced Navigation, Honeywell, SBG','Tactical-grade MEMS and fibre-optic.'],['Inertial Labs, DILABS (India)','GPS-denied specs.'],['Yaanendriya, Elena Geo (India)','Low-cost modules; NavIC unit.'],['QuBeats (India)','Quantum-based positioning.'],['ideaForge and drone makers','In-house GPS-denied autonomy.']],img:[]}];
+let pk=0;
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function pfile(i){pk=i;const p=PF[i];
+  $('#ptabs').innerHTML=PF.map((q,j)=>`<button role="tab" aria-selected="${j===i}" class="${j===i?'cur':''}" data-j="${j}">${q.k}</button>`).join('');
+  $('#ptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{pfile(+b.dataset.j);fit(pages[cur])});
+  $('#pfile').innerHTML=`<div class="pf"><div class="pfl"><h3>${p.n}</h3><p class="sub">${p.s}</p>
+   <div class="kv">${p.kv.map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('')}</div>
+   <h4>What it is</h4>${li(p.what)}<h4>Who buys</h4>${li(p.buy)}
+   ${p.extra?`<p style="font-size:13.5px;margin:10px 0 0;color:#d3dae6">${p.extra}</p>`:''}</div>
+   <div class="pfl">${p.img.length?`<div class="pimgs">${p.img.map(m=>`<img src="assets/${m[0]}" alt="${m[1]}" loading="lazy">`).join('')}</div>`:`<div class="noimg">No product image in the data room for this one.</div>`}
+   <h4>Done so far</h4>${li(p.done)}<h4>Next</h4>${li(p.next)}
+   <h4>Competition</h4><table class="comp">${p.comp.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table></div></div>`;
+}
+pfile(0);
+
+/* advisors (NEW, full bios from Advisors.docx) */
+const ADV=[
+ ['Dr. S Christopher','Former Chairman, DRDO',['PhD in antennas and measurement techniques, IIT Madras (1987); M.Tech microwaves and radar, IIT Kharagpur; B.E. (Hons) ECE, University of Madras.','Started at Bharat Electronics, then DRDO\'s LRDE; built India\'s first automated planar near-field measurement facility.','Led slotted-array tech used in airborne and missile projects; Project Director, Super Vision 2000 maritime patrol radar for the Navy.','Programme Director, AEW&C; Director, Centre for Air-Borne Systems.']],
+ ['Dr. S Unnikrishnan Nair','Former Director, VSSC, HSFC, IIST',['B.Tech mechanical; M.E. aerospace (IISc); PhD (IIT Madras); M.A. telecom and space law (NALSAR).','Worked on PSLV, GSLV, LVM3, SSLV. Led India\'s first Space Capsule Recovery Experiment (SRE, 2007), Gaganyaan CARE (2014), Pad Abort Test (2018).','Oversaw VSSC work for Chandrayaan-3, Aditya-L1, SpaDeX and the RLV landing tests.','1 patent; co-author of a Springer FEA textbook (2023); Fellow, Aeronautical Society of India; President, INSARM.']],
+ ['Dr. Shreyas Srivatsa','Marie Curie Fellow · Axiom-4 experiment PI',['Tenured assistant professor, Faculty of Space Technologies, AGH Krakow, until June 2026; now back in India.','PhD (AGH); MS aerospace, University of Maryland; earlier at IISc; visiting researcher, ETH Zurich.','PI of "MXene in LEO" (ESA + Polish Space Agency), flown on the ISS during Axiom-4.','9 journal papers, 3 granted patents, 5 applications, 11 conference papers; sensors and human monitoring in microgravity.']],
+ ['Dr. Bernd Rattenbacher','HSLU Lucerne · BIOTESC (ESA user centre) · CTO, Cellestia Space',['Heads a research group at Lucerne University of Applied Sciences; manager of BIOTESC, the Swiss user-support centre for ESA.','PhD molecular biology, University of Basel; at HSLU since 2013.','Ran ISS biology mission operations; built ISS flight hardware (MASON concrete mixer, blood cytokine assay); biomining studies.','25+ papers; leads payload design for microgravity regenerative medicine and biologics crystallisation.']],
+ ['Jiffil A Joshy','Ex-BEL avionics and defence electronics',['Senior RF and hardware design engineer at Bharat Electronics until May 2026 (seven years).','M.Tech VLSI and embedded systems; B.Tech ECE.','RF/microwave, antennas and filters, electronic warfare, embedded systems, environmental stress screening.','Built LNAs, RF switches and patch antennas for defence modules; led failure analysis.']],
+ ['Dr. Shilpee Prasad','Satellite systems engineer, ex-Gimbal Space',['PhD, BIT Mesra (2023); 7 SCI/IEEE papers.','StarOPs Systems: GNC design for a lunar mission (2023), imaging payload for a LEO small-sat (2024).','Gimbal Space (2026): end-to-end ADCS algorithms and satellite system architecture.','Expertise: subsystem budgets, GNC–power–comms architecture, battery and solar sizing, control design.']]];
+$('#advs').innerHTML=ADV.map(a=>`<details><summary><b>${a[0]}</b><span>${a[1]}</span></summary>${li(a[2])}</details>`).join('');
+$('#advs').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>fit(pages[cur])));
+
+/* press (NEW, from coverage tracker) */
+const PR=[
+['2026-09-03','ETV Bharat','From space diagnostics to Earth observation: India\'s new space economy','https://www.etvbharat.com/en/technology/from-space-diagnostics-to-earth-observation-india-space-economy-is-not-just-about-going-to-space-enn26090304997','Sector'],
+['2026-09-07','Vivek Raju (X)','Indian Moonshots: six startups I found wildly ambitious','https://x.com/vivekraju93/article/2096951312617480488','Profile'],
+['2026-09-08','BW Businessworld','India, Australia advance space partnerships with satellite, recovery deals','https://www.businessworld.in/article/india-australia-advance-space-partnerships-with-satellite-recovery-deals-622744','Australia'],
+['2026-09-08','News9 Live','Australia eyes deeper India space ties as delegation lands at BSX 2026','https://www.news9live.com/science/australia-india-space-ties-bsx-2026-delegation-bengaluru-space-expo-3005924','Australia'],
+['2026-09-09','siliconindia','Australia expands space ties with India through five new industry partnerships','https://www.siliconindia.com/news/australia-expands-space-ties-with-india-through-five-new-industry-partnerships-nid-242201-cid-1.html','Australia'],
+['2026-09-09','NewsBytes','Australian team visits Bengaluru, advances India space tech collaboration','https://www.newsbytesapp.com/news/business/australian-team-visits-bengaluru-advances-india-space-technology-collaboration/tldr','Australia'],
+['2026-09-09','The Times of India','Australian space firms seek deeper India partnerships','https://timesofindia.indiatimes.com/india/australian-space-firms-seek-deeper-india-partnerships/articleshow/133961688.cms','Australia'],
+['2026-09-09','Aditya Madanapalle (X)','Re-entry vehicle model of @InboundAero','https://x.com/electricfoo/status/2097581115901133296','Profile'],
+['2026-09-10','YourStory','Startup news and updates: daily roundup (10 Sep 2026)','https://yourstory.com/2026/09/startup-news-and-updates-daily-roundup-september-10-2026','Australia'],
+['2026-09-10','Analytics India Magazine','Chennai\'s Inbound Aerospace joins Australia\'s Space Angel for flight testing','https://analyticsindiamag.com/ai-news/chennais-inbound-aerospace-joins-australias-space-angel-group-for-flight-testing','Australia'],
+['2026-09-11','Moneycontrol','Inbound Aerospace signs India–Australia space testing MoU (live blog)','https://www.moneycontrol.com/news/business/nse-ipo-price-band-announcement-live-updates-bank-strike-business-news-sep-11-liveblog-14027555.html','Australia'],
+['2026-09-11','ET Manufacturing','Inbound signs 5-year pact with Space Angel for spacecraft recovery','https://manufacturing.economictimes.indiatimes.com/news/aerospace-defence/inbound-aerospace-signs-5-year-pact-with-australias-space-angel-for-spacecraft-recovery/134057184','Australia'],
+['2026-09-11','ET Entrepreneur','India\'s quest to build a global space economy','https://entrepreneur.economictimes.indiatimes.com/news/long-reads/indias-quest-to-build-a-global-space-economy/134058338','Sector'],
+['2026-09-11','The Hindu BusinessLine','Inbound inks deal to use Space Angel\'s infrastructure for reusable spacecraft','https://www.thehindubusinessline.com/news/inbound-aerospace-inks-deal-to-use-space-angels-launch-infrastructure-for-reusable-spacecrafts/article71456520.ece','Australia'],
+['2026-09-13','IDRW','Inbound Aerospace showcases India\'s private spaceplane','https://idrw.org/inbound-aerospace-showcases-indias-private-spaceplane/','Profile'],
+['2026-09-13','Indian Space Flight','Inbound signs 5-year MoU with Space Angel for spacecraft recovery','https://www.indianspaceflight.in/forum/post/inbound-signs-5-year-mou-with-australias-space-angel-for-spacecraft-recovery','Australia'],
+['2026-09-14','News9 Live','Inbound signs five-year Australia deal for reusable spacecraft recovery','https://www.news9live.com/science/inbound-signs-five-year-australia-deal-for-reusable-spacecraft-recovery-3007484','Australia'],
+['2026-09-28','The Hindu BusinessLine','Inbound Aerospace targets first launch by H1 2028','https://www.thehindubusinessline.com/economy/logistics/inbound-aerospace-targets-first-launch-by-h1-2028/article71520079.ece','Profile'],
+['2026-10-14','Business Standard','Policy reforms, risk capital fuel India\'s space-tech ecosystem','https://www.business-standard.com/companies/start-ups/india-space-tech-startups-funding-skyroot-inspace-rdi-fund-private-sector-126093001143_1.html','Sector'],
+['2026-10-21','SME Futures','Inbound is building a reusable spacecraft to bring payloads back from orbit','https://smefutures.com/inbound-aerospace-is-building-a-reusable-spacecraft-to-bring-payloads-back-from-orbit/','Profile'],
+['2026-10-21','Financial Express','How India\'s space sector is moving from one-off satellites to planetary infrastructure','https://www.financialexpress.com/business/industry/how-indias-space-sector-is-moving-from-one-off-satellites-to-planetary-infrastructure/4365922/','Sector'],
+['2026-11-03','Business Standard','Space-tech startup Inbound Aerospace eyes $10 mn seed round','https://www.business-standard.com/companies/start-ups/space-tech-startup-inbound-aerospace-eyes-10-mn-seed-funding-round-126110301726_1.html','Funding'],
+['2026-11-04','Venture Intelligence','Reusable re-entry vehicle developer Inbound looks to raise $10M','https://news.ventureintelligence.com/private-equity/reusable-space-re-entry-vehicle-developer-inbound-aerospace-looks-to-raise-%2410-m','Funding'],
+['2026-11-12','The Hindu BusinessLine','Inbound completes successful drop test of its PADS','https://www.thehindubusinessline.com/news/science/inbound-aerospace-completes-successful-drop-test-of-its-precision-aerial-delivery-system-pads/article71693062.ece','PADS'],
+['2026-11-12','IndianWeb2','Inbound conducts initial trials of India\'s first precision aerial delivery system','https://www.indianweb2.com/2026/11/spacetech-startup-inbound-aerospace.html','PADS'],
+['2026-11-12','Aeromag Asia','Inbound trials India\'s first precision aerial delivery system','https://www.aeromagasia.com/news/aerospace/inbound-aerospace-pads-test','PADS'],
+['2026-11-13','News9 Live','Inbound successfully tests India\'s first precision aerial delivery system','https://www.news9live.com/science/inbound-successfully-tests-indias-first-precision-aerial-delivery-system-3024416','PADS'],
+['2026-11-13','Deccan Chronicle (print)','IIT-M incubated startup tests precision aerial delivery system','https://docs.google.com/presentation/d/1IyiS2qb7JPgBPaLc8Do6aqHrmmbaFHG5uN7Clk-_kM8/edit','PADS'],
+['2026-11-13','Manufacturing Today','Precision aerial delivery and industrial applications','https://www.manufacturingtodayindia.com/inbound-aerospace-aerial-drop-test','PADS'],
+['2026-11-13','Aviation & Defence Universe','Inbound drop-tests India\'s first privately developed PADS','https://www.aviation-defence-universe.com/inbound-aerospace-successfully-drop-tests-indias-first-privately-developed-precision-aerial-delivery-system/','PADS'],
+['2026-11-15','Bharat Tak (video)','Space से धरती पर सामान उतारेगा India, Inbound Aerospace का परीक्षण','https://www.youtube.com/watch?v=ovgE6NEj56A','PADS'],
+['2026-11-15','StartupLanes','IIT Madras-incubated Inbound completes aerial drop test of PADS','https://www.startuplanes.com/post/iit-madras-incubated-inbound-aerospace-completes-aerial-drop-test-of-precision-aerial-delivery-system','PADS'],
+['2026-11-17','IDRW','Inbound completes test of its precision airdrop system for 2-tonne payloads','https://idrw.org/inbound-aerospace-precision-aerial-delivery-system-pads-test/','PADS'],
+['2026-11-17','The Times of India','Supply chain gaps threaten India\'s drone, space ambitions','https://timesofindia.indiatimes.com/business/india-business/supply-chain-gaps-threaten-indias-drone-space-ambitions/articleshow/135933157.cms','Sector'],
+['2026-11-18','Business Standard','Indian space startups seek rules on re-entry, AI standards','https://www.business-standard.com/industry/news/india-space-startups-ai-standards-spacecraft-recovery-framework-126111800190_1.html','Sector'],
+['2026-11-18','The Economic Times','India\'s rocket ambitions need a little more space to grow','https://economictimes.indiatimes.com/news/science/indias-space-sector-faces-infrastructure-gaps-as-private-rocket-and-satellite-startups-look-to-scale-up/articleshow/135949762.cms','Sector'],
+['2026-11-18','ET Entrepreneur','India\'s spacetech boom faces a demand crunch','https://entrepreneur.economictimes.indiatimes.com/news/indias-spacetech-boom-faces-a-demand-crunch-as-startups-crowd-the-market/135957044','Sector'],
+['2026-11-18','AIM Network (video)','Co-founder on autonomous parachute landings and a 2028 launch','https://www.youtube.com/watch?v=TfKJTpauKpw','Profile'],
+['2026-11-19','siliconindia (video)','Exclusive bites with Capt. Abhijit Bhutey (Retd.)','https://www.youtube.com/watch?v=JUyHcaKl098','Profile'],
+['2026-11-20','CNA (video + article)','India eyes space-based research to advance drug development','https://www.channelnewsasia.com/asia/india-space-based-research-advance-drug-development-6569356','Sector'],
+['2026-11-23','siliconindia','How reusable spacecraft are becoming central to commercial space','https://www.siliconindia.com/viewpoint/cxoinsights/how-reusable-spacecraft-are-becoming-central-to-the-commercial-scalability-of-space-operations-nwid-55900.html','Profile'],
+['2026-11-23','ETV Bharat','Bringing spacecraft home: the tech making India\'s spacecraft recovery precise','https://www.etvbharat.com/en/technology/bringing-spacecraft-home-the-technology-making-indias-reusable-spacecraft-recovery-more-precise-enn26112302435','Profile'],
+['2026-11-00','Dataquest (print, Nov issue)','Unmanned. Reusable. Return-able. Spacecraft shaping the next micro-space story','https://docs.google.com/presentation/d/1IyiS2qb7JPgBPaLc8Do6aqHrmmbaFHG5uN7Clk-_kM8/edit','Profile']];
+const PT=['All','Australia','PADS','Funding','Profile','Sector'];let pt='All';
+const fmtd=d=>{const [y,m,dd]=d.split('-');return (dd==='00'?'':dd+' ')+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+y.slice(2)};
+function press(){const q=$('#pq').value.toLowerCase();
+  const r=PR.filter(p=>(pt==='All'||p[4]===pt)&&(!q||(p[1]+' '+p[2]).toLowerCase().includes(q)));
+  $('#plist').innerHTML=r.map(p=>`<a href="${p[3]}" target="_blank" rel="noopener"><span class="d">${fmtd(p[0])}</span><span class="o">${p[1]}</span><span>${p[2]}<span class="tg">${p[4].toUpperCase()}</span></span></a>`).join('')||'<p class="small">Nothing matches.</p>';
+  $('#pchips').innerHTML=PT.map(t=>`<button class="${t===pt?'cur':''}" data-t="${t}">${t} <span class="num">${t==='All'?PR.length:PR.filter(p=>p[4]===t).length}</span></button>`).join('');
+  $('#pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{pt=b.dataset.t;press();fit(pages[cur])});
+  $('#pcount').textContent=PR.length}
+$('#pq').oninput=()=>{press();fit(pages[cur])};press();
+
+/* revenue */
+const rvd=[['2027',[2,0,0],2],['2028',[6,.5,0],6.5],['2029',[10,1,12],23],['2030',[20,4,24],48],['2031',[30,7,48],85]];
+const rvr=on=>{$('#rv').innerHTML=rvd.map(r=>`<div class="rr"><b>${r[0]}</b><div class="bar">${r[1].map((v,k)=>`<i style="width:${on?v/85*100:0}%;background:${['var(--c)','var(--g)','var(--h)'][k]}"></i>`).join('')}</div><span class="v">$${r[2]}M</span></div>`).join('')};
+hooks.revenue=()=>{rvr(false);requestAnimationFrame(()=>requestAnimationFrame(()=>rvr(true)))};
+function calc(){const f=+$('#iF').value,p=+$('#iP').value,u=+$('#iU').value;
+  $('#oF').textContent=f;$('#oP').textContent='$'+p+'k / kg';$('#oU').textContent=u.toLocaleString('en-US');
+  const ret=f*100*p/1000,pads=u*10/1000,tot=ret+pads+7;
+  $('#oR').textContent='$'+tot.toFixed(1)+'M';
+  $('#oT').textContent=`Return trips $${ret.toFixed(1)}M (one full 100 kg flight = $${(p/10).toFixed(1)}M) · parachutes $${pads.toFixed(1)}M at $10k each · parts $7M`;}
+['iF','iP','iU'].forEach(id=>$('#'+id).oninput=calc);calc();
+
+/* team disciplines */
+const disc=[['Avionics',6],['Mechanical',4],['Aerodynamics',3],['Structures',3],['Thermal',2],['GNC',1],['Materials',1],['Propulsion',1],['Parachute',1]];
+$('#disc').innerHTML=disc.map(d=>`<div class="dr"><span>${d[0]}</span><i style="width:${d[1]/6*100}%"></i><span class="num">${d[1]}</span></div>`).join('');
+
+/* use of funds */
+const fu=[['Build spacecraft',4.2,'var(--h)'],['Testing',2.2,'var(--h2)'],['Operations',1.8,'var(--c)'],['Team',.9,'var(--g)'],['Contingency',.9,'#a3adc2']];
+const fr=on=>{$('#fund').innerHTML=fu.map(f=>`<div style="width:${on?f[1]*10:0}%;background:${f[2]}">${f[1]>=1.5?'$'+f[1]+'M':''}</div>`).join('')};
+$('#fl').innerHTML=fu.map(f=>`<span><i style="background:${f[2]}"></i>${f[0]} <b class="num">$${f[1]}M</b></span>`).join('');
+hooks.ask=()=>{fr(false);requestAnimationFrame(()=>requestAnimationFrame(()=>fr(true)))};
+
+/* ---- FILM (NEW) ---- */
+const SC=[
+ {n:'Launch',d:4,c:'<b>Launch.</b> The spacecraft rides up inside someone else\'s rocket. Inbound buys a seat; it doesn\'t build rockets.'},
+ {n:'Orbit',d:4,c:'<b>In orbit, ~400 km up.</b> It separates, and rollable solar panels unroll for power. No space station needed.'},
+ {n:'Experiment',d:5,c:'<b>The work.</b> Inside, a medicine is turned into tiny crystals. On Earth gravity makes them messy and uneven; in space they come out neat and same-sized, which makes better medicine.'},
+ {n:'De-orbit',d:3,c:'<b>Time to come home.</b> Panels roll back in. Thrusters fire to slow it slightly, and it starts falling toward Earth.'},
+ {n:'Re-entry',d:5,c:'<b>Re-entry.</b> Air friction makes a glowing plasma. Its belly makes lift, so it glides and brakes gently: about 2g instead of a capsule\'s 4–5g.'},
+ {n:'Parachute',d:4,c:'<b>Guided parachute.</b> Their own steerable parafoil opens and flies it toward a target on land.'},
+ {n:'Landing & reuse',d:4,c:'<b>Lands within ~100 m.</b> The cargo goes to the lab within hours. The vehicle is refurbished and flies again, 8–10 times.'}];
+const FT=SC.reduce((a,s)=>a+s.d,0);
+let ft=0,fplay=true,flast=0,fraf=0;
+const L=(a,b,u)=>a+(b-a)*u, E=u=>u<.5?2*u*u:1-(-2*u+2)**2/2, C=u=>Math.max(0,Math.min(1,u));
+const FST=Array.from({length:70},(_,i)=>[(i*137.5)%800,(i*71.3)%300,(i%3)*.5+.6]);
+const gl=(x,y,rot,s,extra='')=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${extra}<use href="#glider" x="-60" y="-24" width="120" height="48"/></g>`;
+function scene(t){let a=0;for(let i=0;i<SC.length;i++){if(t<a+SC[i].d)return[i,(t-a)/SC[i].d];a+=SC[i].d}return[SC.length-1,1]}
+function frame(t){
+  const [i,u]=scene(t),e=E(u),fl=.75+.25*Math.sin(t*40);
+  const stars=(dx=0)=>FST.map(s=>`<circle cx="${((s[0]-dx)%800+800)%800}" cy="${s[1]}" r="${s[2]}" fill="#cfe2ff" opacity=".7"/>`).join('');
+  const earth=(cy,r,rot)=>`<circle cx="400" cy="${cy}" r="${r+18}" fill="#63d2ff" opacity=".12"/><circle cx="400" cy="${cy}" r="${r}" fill="url(#earth)"/><g transform="rotate(${rot} 400 ${cy})" opacity=".45"><ellipse cx="300" cy="${cy-r+30}" rx="90" ry="14" fill="#2a9b6b"/><ellipse cx="560" cy="${cy-r+50}" rx="60" ry="10" fill="#2a9b6b"/><ellipse cx="420" cy="${cy-r+18}" rx="50" ry="6" fill="#fff" opacity=".5"/></g>`;
+  const panels=w=>w<2?'':`<rect x="${-30-w}" y="-10" width="${w}" height="14" rx="2" fill="#2b4f8f" stroke="#63d2ff88"/><rect x="40" y="-10" width="${w}" height="14" rx="2" fill="#2b4f8f" stroke="#63d2ff88"/><path d="M-30 -3 H40" stroke="#a3adc2" stroke-width="2"/>`;
+  let s='',A=0,S=0,G=1;
+  if(i===0){ // launch
+    const sky=`rgb(${L(42,5,e)|0},${L(111,8,e)|0},${L(176,17,e)|0})`, ry=L(320,-160,e*e);
+    s=`<rect width="800" height="450" fill="${sky}"/>${u>.5?stars():''}<rect y="${370+e*200}" width="800" height="200" fill="#1c2a1f"/><rect x="380" y="${300+e*200}" width="8" height="70" fill="#5a6678"/>
+    <g transform="translate(400 ${ry})"><path d="M-12 60 C-18 ${100+fl*40} 18 ${100+fl*40} 12 60Z" fill="#ffc26b"/><path d="M-6 60 C-8 ${80+fl*20} 8 ${80+fl*20} 6 60Z" fill="#fff6d6"/><rect x="-16" y="-50" width="32" height="110" rx="5" fill="#e6ebf0"/><path d="M-16 -50 C-16 -80 16 -80 16 -50Z" fill="#ff7a3d"/><rect x="-16" y="10" width="32" height="6" fill="#232c40"/><path d="M-16 40 L-28 62 L-16 58Z M16 40 L28 62 L16 58Z" fill="#a3adc2"/></g>
+    ${u<.6?`<g opacity="${.6-u}"><ellipse cx="400" cy="380" rx="${80+u*200}" ry="${20+u*30}" fill="#c9d3e0"/></g>`:''}
+    <text x="490" y="${ry-20}" fill="#eef2f8" font-family="Inter" font-size="14" font-weight="600">Inbound craft inside the nose ↓</text>`;
+    A=400*e*e;S=27600*e*e;G=L(1,3,u);
+  } else if(i<=2){ // orbit + experiment
+    const T0=i===1?u:1, x=L(-80,400,E(C(T0/.4))), w=90*E(C((T0-.4)/.4));
+    s=`<rect width="800" height="450" fill="#050811"/>${stars(t*6)}${earth(980,640,-t*2)}${gl(x,250,0,1.3,panels(w))}`;
+    if(i===1&&u<.4)s+=`<path d="M${x-150} 270 L${x-110} 260" stroke="#a3adc2" stroke-dasharray="4 4"/><text x="40" y="420" fill="#a3adc2" font-family="Inter" font-size="13">rocket's upper stage drifts away</text>`;
+    if(i===2){const g=E(C(u/.8)),mess=[[528,135,14,20],[552,140,9,-30],[575,132,16,45],[590,142,8,10],[545,120,7,60],[566,146,11,-15]],neat=[[690,88],[730,88],[690,122],[730,122]];
+      s+=`<path d="M455 242 L520 158 M455 242 L670 160" stroke="#63d2ff" stroke-dasharray="4 4" opacity=".6"/>
+      <circle cx="560" cy="102" r="62" fill="#1a0f0b" stroke="#ff7a3d" stroke-width="2"/><text x="560" y="30" text-anchor="middle" fill="#ff7a3d" font-family="Inter" font-size="13" font-weight="600">On Earth</text>
+      ${mess.map(m=>`<rect x="${m[0]-m[2]*g/2}" y="${m[1]-m[2]*g/2}" width="${m[2]*g}" height="${m[2]*g*.7}" transform="rotate(${m[3]} ${m[0]} ${m[1]})" fill="#ff7a3d" opacity=".75"/>`).join('')}
+      <text x="560" y="186" text-anchor="middle" fill="#ffc26b" font-family="Inter" font-size="12">messy, piled at the bottom</text>
+      <circle cx="710" cy="102" r="62" fill="#0b2338" stroke="#48e39a" stroke-width="2"/><text x="710" y="30" text-anchor="middle" fill="#48e39a" font-family="Inter" font-size="13" font-weight="600">In space</text>
+      ${neat.map(q=>`<rect x="${q[0]-12*g}" y="${q[1]-12*g}" width="${24*g}" height="${24*g}" rx="2" fill="#48e39a" opacity=".9"/>`).join('')}
+      <text x="710" y="186" text-anchor="middle" fill="#48e39a" font-family="Inter" font-size="12">neat, same size</text>
+      <text x="635" y="208" text-anchor="middle" fill="#a3adc2" font-family="Inter" font-size="12">medicine crystals forming inside</text>`}
+    A=400;S=27600;G=0;
+  } else if(i===3){ // deorbit
+    const w=90*(1-E(C(u/.45))), burn=u>.5;
+    s=`<rect width="800" height="450" fill="#050811"/>${stars(t*6)}${earth(980,640,-t*2)}${gl(L(400,470,C((u-.5)*2)),L(250,275,C((u-.5)*2)),L(0,18,C((u-.5)*2)),1.3,panels(w)+(burn?`<path d="M52 -2 L${80+fl*30} -8 L${80+fl*30} 6Z" fill="#ffc26b"/>`:''))}
+    <text x="${burn?560:240}" y="120" fill="#ffc26b" font-family="Inter" font-size="14" font-weight="600">${burn?'thrusters fire: slow down':'panels roll in'}</text>`;
+    A=L(400,380,u);S=L(27600,27300,u);G=burn?.1:0;
+  } else if(i===4){ // reentry
+    const x=L(170,600,e),y=L(110,300,e),glow=E(C(Math.sin(u*Math.PI)*1.4)),pk=E(C(u*2.2));
+    s=`<rect width="800" height="450" fill="#060814"/><rect width="800" height="450" fill="#ff7a3d" opacity="${.12*glow}"/>${stars()}${earth(1180,900,0)}
+    ${Array.from({length:7},(_,k)=>`<path d="M${x-40-k*30} ${y-50+k*12} l-${120+fl*30} -${55+k*4}" stroke="#ffc26b" stroke-width="2" opacity="${.5*glow}"/>`).join('')}
+    ${gl(x,y,26,1.6,`<ellipse cx="0" cy="14" rx="${70}" ry="${22}" fill="#ff7a3d" opacity="${.55*glow*fl}"/><ellipse cx="10" cy="12" rx="50" ry="12" fill="#fff2c9" opacity="${.5*glow}"/>`)}
+    <g transform="translate(560 40)"><rect width="215" height="86" rx="10" fill="#04060bdd" stroke="#232c40"/><text x="12" y="22" fill="#a3adc2" font-family="Inter" font-size="12">Peak squeeze on cargo</text>
+    <text x="12" y="46" fill="#ff7a3d" font-family="Inter" font-size="12" font-weight="600">Inbound</text><rect x="72" y="36" width="${2/5*130*pk}" height="12" rx="3" fill="#ff7a3d"/><text x="${78+52*pk}" y="46" fill="#eef2f8" font-family="Inter" font-size="12">${(2*pk).toFixed(1)}g</text>
+    <text x="12" y="70" fill="#63d2ff" font-family="Inter" font-size="12" font-weight="600">Capsule</text><rect x="72" y="60" width="${4.5/5*130*pk}" height="12" rx="3" fill="#63d2ff" opacity=".7"/><text x="${78+117*pk}" y="70" fill="#eef2f8" font-family="Inter" font-size="12">${(4.5*pk).toFixed(1)}g</text></g>`;
+    A=L(120,25,e);S=L(27300,1500,e);G=1+glow;
+  } else if(i===5){ // parachute
+    const x=L(250,560,e)+Math.sin(u*9)*14*(1-u),y=L(170,272,e),op=E(C(u/.25));
+    s=`<rect width="800" height="450" fill="#2a6fb0"/><rect width="800" height="450" fill="url(#skyg)"/><rect y="340" width="800" height="110" fill="#1c2a1f"/><ellipse cx="580" cy="350" rx="60" ry="10" fill="none" stroke="#48e39a" stroke-width="3"/><circle cx="580" cy="350" r="4" fill="#48e39a"/>
+    <text x="580" y="326" text-anchor="middle" fill="#cdf5df" font-family="Inter" font-size="13" font-weight="600">target: 100 m circle</text>
+    <g opacity="${op}"><path d="M${x-70*op} ${y-90} C${x-40} ${y-125} ${x+40} ${y-125} ${x+70*op} ${y-90} C${x+40} ${y-100} ${x-40} ${y-100} ${x-70*op} ${y-90}Z" fill="#ff7a3d"/><path d="M${x-66} ${y-90} L${x} ${y-8} M${x+66} ${y-90} L${x} ${y-8} M${x-30} ${y-100} L${x} ${y-8} M${x+30} ${y-100} L${x} ${y-8}" stroke="#eef2f8" stroke-width="1"/></g>
+    ${gl(x,y,6,.9)}<path d="M${x+60} ${y-40} q30 10 40 40" stroke="#eef2f8" fill="none" stroke-dasharray="3 4" opacity=".7"/><text x="${Math.min(x+70,690)}" y="${y-48}" fill="#eef2f8" font-family="Inter" font-size="13">steers itself</text>`;
+    A=L(10,0.1,e);S=L(300,25,e);G=1.2;
+  } else { // landing & reuse
+    const k=C(u/.3), n=1+Math.floor(C((u-.4)/.6)*9.99);
+    s=`<rect width="800" height="450" fill="#2a6fb0"/><rect width="800" height="450" fill="url(#skyg)"/><rect y="340" width="800" height="110" fill="#1c2a1f"/><ellipse cx="580" cy="350" rx="60" ry="10" fill="none" stroke="#48e39a" stroke-width="3"/>
+    ${gl(L(560,575,k),L(272,332,k),0,.9)}${k>=1&&u<.5?`<ellipse cx="575" cy="342" rx="${60+u*120}" ry="10" fill="#c9b58a" opacity="${.5-u}"/>`:''}
+    <rect x="80" y="240" width="150" height="100" fill="#3a434e"/><path d="M70 240 L155 195 L240 240Z" fill="#4a535e"/><text x="155" y="296" text-anchor="middle" fill="#cdf5df" font-family="Inter" font-size="13" font-weight="600">lab</text>
+    <path d="M520 356 Q380 372 235 320" stroke="#48e39a" stroke-width="2" fill="none" stroke-dasharray="5 6" class="trail" opacity="${C((u-.25)*4)}"/><text x="300" y="368" fill="#cdf5df" font-family="Inter" font-size="12" opacity="${C((u-.25)*4)}">cargo to the lab in hours</text>
+    <g opacity="${C((u-.4)*3)}"><rect x="250" y="40" width="300" height="76" rx="12" fill="#04060bdd" stroke="#ff7a3d"/><text x="400" y="70" text-anchor="middle" fill="#eef2f8" font-family="Space Grotesk" font-size="20" font-weight="700">Same vehicle, flight ${n} of 10</text>
+    <g transform="translate(290 86)">${Array.from({length:10},(_,j)=>`<rect x="${j*22}" y="0" width="16" height="12" rx="3" fill="${j<n?'#ff7a3d':'#232c40'}"/>`).join('')}</g></g>`;
+    A=0;S=k<1?L(25,0,k):0;G=1;
+  }
+  $('#fsvg').innerHTML=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2c52"/><stop offset="1" stop-color="#7fb6e0" stop-opacity="0"/></linearGradient></defs>`+s;
+  $('#hA').textContent=(A<1&&A>0?A.toFixed(1):Math.round(A))+' km';
+  $('#hS').textContent=Math.round(S).toLocaleString('en-US')+' km/h';
+  $('#hG').textContent=G.toFixed(1)+' g';
+  $('#fcap').innerHTML=SC[i].c;
+  $('#fseek').value=Math.round(t/FT*1000);
+  $('#ftime').textContent=`0:${String(Math.floor(t)).padStart(2,'0')} / 0:${FT}`;
+  if(+$('#fchips').dataset.i!==i){$('#fchips').dataset.i=i;$('#fchips').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('cur',k===i))}
+}
+$('#fchips').innerHTML=SC.map((s,k)=>`<button data-k="${k}">${k+1}. ${s.n}</button>`).join('');
+$('#fchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{ft=SC.slice(0,+b.dataset.k).reduce((a,s)=>a+s.d,0)+.01;frame(ft)});
+const floop=now=>{
+  const on=document.querySelector('.pg[data-id=film]').classList.contains('on');
+  if(!on){fraf=0;return}
+  if(fplay){ft+=Math.min(.05,(now-(flast||now))/1000);if(ft>=FT)ft=0}
+  flast=now;frame(ft);fraf=requestAnimationFrame(floop)};
+const setPlay=p=>{fplay=p;$('#fplay').textContent=p?'❚❚ Pause':'▶ Play'};
+$('#fplay').onclick=()=>setPlay(!fplay);
+$('#fseek').oninput=e=>{setPlay(false);ft=e.target.value/1000*FT;frame(ft)};
+if(still)setPlay(false);
+hooks.film=()=>{frame(ft);if(!fraf){flast=0;fraf=requestAnimationFrame(floop)}};
+
+go(fromHash(),false);
+fitAll();addEventListener('resize',()=>setTimeout(fitAll,150));
+}
+</script>
+</body>
+</html>
